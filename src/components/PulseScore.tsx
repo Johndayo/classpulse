@@ -14,9 +14,9 @@ function getScoreColor(score: number) {
 }
 
 function getScoreLabel(score: number) {
-  if (score >= 75) return "Strong";
-  if (score >= 60) return "Fair";
-  if (score >= 45) return "Weak";
+  if (score >= 75) return "On Track";
+  if (score >= 55) return "Monitor";
+  if (score >= 35) return "At Risk";
   return "Critical";
 }
 
