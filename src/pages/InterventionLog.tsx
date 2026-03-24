@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
-import { CheckCircle2, Clock } from "lucide-react";
+import { CheckCircle2, Clock, PlusCircle } from "lucide-react";
 
 const interventionTypes = ["Remedial Class", "Extra Tutoring", "Revision Assignment", "Parent Follow-up", "Peer Support", "Counselling"];
 
@@ -19,13 +19,13 @@ export default function InterventionLog() {
   const [followUpDate, setFollowUpDate] = useState("");
   const [note, setNote] = useState("");
 
-  // Sort students so at-risk ones appear first
   const sortedStudents = [...students].sort((a, b) => a.pulseScore - b.pulseScore);
+  const selectedStudentData = students.find(s => s.id === studentId);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!note.trim()) {
-      toast.error("Please describe the intervention action taken.");
+      toast.error("Please describe what action was taken.");
       return;
     }
     const newIntv: Intervention = {
@@ -40,21 +40,23 @@ export default function InterventionLog() {
     setAllInterventions(prev => [newIntv, ...prev]);
     setNote("");
     setFollowUpDate("");
-    toast.success("Intervention logged successfully!");
+    toast.success("Intervention saved", { description: `${type} logged for ${selectedStudentData?.name}` });
   };
-
-  const selectedStudentData = students.find(s => s.id === studentId);
 
   return (
     <AppLayout>
       <div className="space-y-6 max-w-4xl">
         <div>
-          <h1 className="text-2xl font-bold text-foreground">Intervention Log</h1>
-          <p className="text-sm text-muted-foreground mt-0.5">Track support actions for students who need help</p>
+          <h1 className="text-2xl font-bold text-foreground">Interventions</h1>
+          <p className="text-sm text-muted-foreground mt-0.5">Record and track support actions for students</p>
         </div>
 
+        {/* New intervention form */}
         <div className="bg-card border rounded-xl p-6">
-          <h3 className="font-semibold text-foreground mb-4">Log New Intervention</h3>
+          <h3 className="font-semibold text-foreground mb-1 flex items-center gap-2">
+            <PlusCircle className="w-4 h-4 text-primary" /> Record an Intervention
+          </h3>
+          <p className="text-xs text-muted-foreground mb-4">Document a support action you've taken for a student</p>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
@@ -66,7 +68,7 @@ export default function InterventionLog() {
                 >
                   {sortedStudents.map(s => (
                     <option key={s.id} value={s.id}>
-                      {s.name} — Pulse: {s.pulseScore}
+                      {s.name} (Pulse: {s.pulseScore})
                     </option>
                   ))}
                 </select>
@@ -77,14 +79,14 @@ export default function InterventionLog() {
                 )}
               </div>
               <div>
-                <Label>Intervention Type</Label>
+                <Label>Type of Support</Label>
                 <select value={type} onChange={e => setType(e.target.value)}
                   className="w-full h-10 px-3 rounded-md border border-input bg-background text-sm">
                   {interventionTypes.map(t => <option key={t} value={t}>{t}</option>)}
                 </select>
               </div>
               <div>
-                <Label>Date of Intervention</Label>
+                <Label>Date</Label>
                 <Input type="date" value={date} onChange={e => setDate(e.target.value)} />
               </div>
               <div>
@@ -93,17 +95,22 @@ export default function InterventionLog() {
               </div>
             </div>
             <div>
-              <Label>What action was taken?</Label>
-              <Textarea value={note} onChange={e => setNote(e.target.value)} placeholder="Describe the specific support action taken for this student..." rows={3} />
+              <Label>What was done?</Label>
+              <Textarea value={note} onChange={e => setNote(e.target.value)} placeholder="e.g. Enrolled student in after-school remedial classes for Mathematics..." rows={3} />
             </div>
             <Button type="submit">Save Intervention</Button>
           </form>
         </div>
 
+        {/* History */}
         <div className="bg-card border rounded-xl p-6">
-          <h3 className="font-semibold text-foreground mb-4">Intervention History</h3>
+          <h3 className="font-semibold text-foreground mb-1">Past Interventions</h3>
+          <p className="text-xs text-muted-foreground mb-4">{allInterventions.length} intervention{allInterventions.length !== 1 ? "s" : ""} recorded this term</p>
           {allInterventions.length === 0 ? (
-            <p className="text-sm text-muted-foreground">No interventions logged yet.</p>
+            <div className="text-center py-8 border rounded-lg bg-muted/20">
+              <p className="text-sm text-muted-foreground">No interventions have been logged yet.</p>
+              <p className="text-xs text-muted-foreground mt-1">Use the form above to record your first support action.</p>
+            </div>
           ) : (
             <div className="space-y-3">
               {allInterventions.map(intv => {
@@ -120,15 +127,15 @@ export default function InterventionLog() {
                     {intv.outcome && (
                       <div className="flex items-start gap-2 mt-2 bg-pulse-green/5 rounded px-3 py-2">
                         <CheckCircle2 className="w-4 h-4 text-pulse-green shrink-0 mt-0.5" />
-                        <p className="text-sm text-foreground/80"><span className="font-medium">Outcome:</span> {intv.outcome}</p>
+                        <p className="text-sm text-foreground/80"><span className="font-medium">Result:</span> {intv.outcome}</p>
                       </div>
                     )}
                     {intv.followUpDate && !intv.outcome && (
                       <div className="flex items-center gap-2 mt-2 text-xs text-muted-foreground">
-                        <Clock className="w-3.5 h-3.5" /> Follow-up scheduled: {intv.followUpDate}
+                        <Clock className="w-3.5 h-3.5" /> Follow-up on {intv.followUpDate}
                       </div>
                     )}
-                    <p className="text-xs text-muted-foreground mt-2">— {intv.teacher}</p>
+                    <p className="text-xs text-muted-foreground mt-2">Logged by {intv.teacher}</p>
                   </div>
                 );
               })}

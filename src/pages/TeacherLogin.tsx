@@ -24,11 +24,14 @@ export default function TeacherLogin() {
             <p className="text-muted-foreground text-sm">Track learning. Act early.</p>
           </div>
 
-          <h2 className="text-xl font-semibold text-foreground text-center mb-6">Teacher Login</h2>
+          <h2 className="text-xl font-semibold text-foreground text-center mb-2">Teacher Sign In</h2>
+          <p className="text-sm text-muted-foreground text-center mb-6">
+            Access your class dashboard and student records.
+          </p>
 
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email">Email Address</Label>
               <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="teacher@school.edu.ng" />
             </div>
             <div>

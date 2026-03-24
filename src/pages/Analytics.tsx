@@ -26,20 +26,21 @@ export default function Analytics() {
     <AppLayout>
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-bold text-foreground">Analytics — {schoolInfo.className}</h1>
-          <p className="text-muted-foreground text-sm mt-0.5">{schoolInfo.session} · {schoolInfo.term}</p>
+          <h1 className="text-2xl font-bold text-foreground">{schoolInfo.className} Analytics</h1>
+          <p className="text-muted-foreground text-sm mt-0.5">{schoolInfo.session} · {schoolInfo.term} · Class-wide performance data</p>
         </div>
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <StatCard title="Class Average" value={`${classAvg}%`} icon={<Target className="w-5 h-5" />} />
           <StatCard title="Students" value={students.length} icon={<Users className="w-5 h-5" />} />
-          <StatCard title="Need Support" value={atRisk} icon={<AlertTriangle className="w-5 h-5" />} highlight />
+          <StatCard title="Flagged" value={atRisk} icon={<AlertTriangle className="w-5 h-5" />} highlight subtitle="At Risk or Critical" />
           <StatCard title="Improving" value={students.filter(s => s.trend === "improving").length} icon={<TrendingUp className="w-5 h-5" />} />
         </div>
 
         <div className="grid lg:grid-cols-2 gap-6">
           <div className="bg-card border rounded-xl p-5">
-            <h3 className="font-semibold text-foreground mb-4">Risk Distribution</h3>
+            <h3 className="font-semibold text-foreground mb-1">Risk Breakdown</h3>
+            <p className="text-xs text-muted-foreground mb-4">Student distribution across risk categories</p>
             <div className="h-56">
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
@@ -55,7 +56,8 @@ export default function Analytics() {
           </div>
 
           <div className="bg-card border rounded-xl p-5">
-            <h3 className="font-semibold text-foreground mb-4">Class Average Trend</h3>
+            <h3 className="font-semibold text-foreground mb-1">Class Performance Over Time</h3>
+            <p className="text-xs text-muted-foreground mb-4">Average score per assessment this term</p>
             <div className="h-56">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={trendData}>
@@ -71,7 +73,8 @@ export default function Analytics() {
         </div>
 
         <div className="bg-card border rounded-xl p-5">
-          <h3 className="font-semibold text-foreground mb-4">Weakest Topics Across Class</h3>
+          <h3 className="font-semibold text-foreground mb-1">Topics Where Students Struggle Most</h3>
+          <p className="text-xs text-muted-foreground mb-4">Class-wide average by topic — weakest first</p>
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={classWeakTopics} layout="vertical">

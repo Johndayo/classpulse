@@ -25,7 +25,7 @@ export default function ParentLogin() {
 
           <h2 className="text-xl font-semibold text-foreground text-center mb-2">Parent Access</h2>
           <p className="text-sm text-muted-foreground text-center mb-6">
-            Enter the access code provided by your child's school to view their academic progress.
+            Use the access code from your child's school to view their academic progress.
           </p>
 
           <form onSubmit={handleLogin} className="space-y-4">
@@ -33,12 +33,12 @@ export default function ParentLogin() {
               <Label htmlFor="code">Access Code</Label>
               <Input id="code" value={code} onChange={(e) => setCode(e.target.value)} placeholder="e.g. BFC-2024-JOSHUA" />
             </div>
-            <Button type="submit" className="w-full">View My Child's Dashboard</Button>
+            <Button type="submit" className="w-full">View My Child's Progress</Button>
           </form>
 
           <div className="mt-6 text-center">
             <button onClick={() => navigate("/")} className="text-sm text-primary hover:underline">
-              ← Teacher login
+              ← I'm a teacher
             </button>
           </div>
         </div>
