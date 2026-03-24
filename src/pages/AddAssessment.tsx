@@ -4,14 +4,14 @@ import AppLayout from "@/components/AppLayout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { students } from "@/data/mockData";
+import { students, schoolInfo } from "@/data/mockData";
 import { toast } from "sonner";
 
-const subjects = ["Mathematics", "English", "Biology", "Physics", "Chemistry"];
+const subjects = ["Mathematics", "English Language", "Biology", "Physics", "Chemistry"];
 const topicsBySubject: Record<string, string[]> = {
-  Mathematics: ["Algebraic Expressions", "Quadratic Equations", "Simultaneous Equations", "Trigonometry"],
-  English: ["Comprehension", "Essay Writing", "Grammar", "Oral English"],
-  Biology: ["Cell Structure", "Cell Division", "Ecology", "Genetics"],
+  Mathematics: ["Algebraic Expressions", "Word Problems", "Geometry", "Quadratic Equations", "Trigonometry"],
+  "English Language": ["Comprehension", "Summary Writing", "Lexis and Structure", "Essay Writing", "Oral English"],
+  Biology: ["Cell Structure", "Nutrition", "Transport System", "Cell Division", "Ecology"],
   Physics: ["Motion", "Forces", "Energy", "Waves"],
   Chemistry: ["Atomic Structure", "Chemical Bonding", "Acids & Bases", "Organic Chemistry"],
 };
@@ -33,6 +33,10 @@ export default function AddAssessment() {
   };
 
   const handleSave = () => {
+    if (!title.trim()) {
+      toast.error("Please enter an assessment title.");
+      return;
+    }
     toast.success("Assessment saved successfully!", { description: `${title} — ${subject}: ${topic}` });
     navigate("/teacher/analytics");
   };
@@ -40,13 +44,16 @@ export default function AddAssessment() {
   return (
     <AppLayout>
       <div className="space-y-6 max-w-4xl">
-        <h1 className="text-2xl font-bold text-foreground">Add Assessment</h1>
+        <div>
+          <h1 className="text-2xl font-bold text-foreground">Add Continuous Assessment</h1>
+          <p className="text-sm text-muted-foreground mt-0.5">{schoolInfo.className} · {schoolInfo.term} · {schoolInfo.session}</p>
+        </div>
 
-        <div className="bg-card border rounded-lg p-6 space-y-4">
+        <div className="bg-card border rounded-xl p-6 space-y-4">
           <div className="grid sm:grid-cols-2 gap-4">
             <div>
               <Label>Assessment Title</Label>
-              <Input value={title} onChange={e => setTitle(e.target.value)} placeholder="e.g. Class Test 3" />
+              <Input value={title} onChange={e => setTitle(e.target.value)} placeholder="e.g. Quiz 3, Class Test 2" />
             </div>
             <div>
               <Label>Date</Label>
@@ -72,17 +79,17 @@ export default function AddAssessment() {
             </div>
             <div>
               <Label>Term</Label>
-              <Input value="1st Term" disabled />
+              <Input value={schoolInfo.term} disabled className="bg-muted/50" />
             </div>
           </div>
         </div>
 
-        <div className="bg-card border rounded-lg p-6">
+        <div className="bg-card border rounded-xl p-6">
           <h3 className="font-semibold text-foreground mb-4">Enter Student Scores</h3>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="bg-muted/50">
+                <tr className="bg-muted/40">
                   <th className="text-left p-3 font-medium text-muted-foreground">Student Name</th>
                   <th className="text-left p-3 font-medium text-muted-foreground">Adm. No.</th>
                   <th className="text-center p-3 font-medium text-muted-foreground">Score (/{maxScore})</th>

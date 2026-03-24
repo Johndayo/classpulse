@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import AppLayout from "@/components/AppLayout";
-import { students } from "@/data/mockData";
+import { students, schoolInfo } from "@/data/mockData";
 import { RiskBadge } from "@/components/RiskBadge";
 import { TrendIndicator } from "@/components/TrendIndicator";
 import { PulseScore } from "@/components/PulseScore";
@@ -24,7 +24,10 @@ export default function StudentList() {
   return (
     <AppLayout>
       <div className="space-y-6">
-        <h1 className="text-2xl font-bold text-foreground">Student List — SS2 Science</h1>
+        <div>
+          <h1 className="text-2xl font-bold text-foreground">Student List — {schoolInfo.className}</h1>
+          <p className="text-sm text-muted-foreground mt-0.5">{schoolInfo.session} · {schoolInfo.term} · {filtered.length} students</p>
+        </div>
 
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
@@ -40,31 +43,31 @@ export default function StudentList() {
                   riskFilter === opt ? "bg-primary text-primary-foreground border-primary" : "bg-card text-muted-foreground border-border hover:border-primary/50"
                 }`}
               >
-                {opt}
+                {opt === "Critical Support Needed" ? "Critical" : opt}
               </button>
             ))}
           </div>
         </div>
 
-        <div className="bg-card border rounded-lg overflow-x-auto">
+        <div className="bg-card border rounded-xl overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="bg-muted/50">
+              <tr className="bg-muted/40">
                 <th className="text-left p-3 font-medium text-muted-foreground">Name</th>
                 <th className="text-left p-3 font-medium text-muted-foreground">Adm. No.</th>
                 <th className="text-center p-3 font-medium text-muted-foreground">Pulse</th>
-                <th className="text-center p-3 font-medium text-muted-foreground">Avg</th>
-                <th className="text-center p-3 font-medium text-muted-foreground">Risk</th>
+                <th className="text-center p-3 font-medium text-muted-foreground">Average</th>
+                <th className="text-center p-3 font-medium text-muted-foreground">Risk Level</th>
                 <th className="text-center p-3 font-medium text-muted-foreground">Trend</th>
               </tr>
             </thead>
             <tbody>
               {filtered.map(s => (
-                <tr key={s.id} className="border-t hover:bg-muted/30 cursor-pointer" onClick={() => navigate(`/teacher/student/${s.id}`)}>
+                <tr key={s.id} className="border-t hover:bg-muted/20 cursor-pointer transition-colors" onClick={() => navigate(`/teacher/student/${s.id}`)}>
                   <td className="p-3 font-medium text-foreground">{s.name}</td>
                   <td className="p-3 text-muted-foreground">{s.admissionNo}</td>
                   <td className="p-3 text-center"><PulseScore score={s.pulseScore} size="sm" /></td>
-                  <td className="p-3 text-center text-foreground">{s.averageScore}%</td>
+                  <td className="p-3 text-center font-medium text-foreground">{s.averageScore}%</td>
                   <td className="p-3 text-center"><RiskBadge risk={s.riskLevel} /></td>
                   <td className="p-3 text-center"><TrendIndicator trend={s.trend} /></td>
                 </tr>

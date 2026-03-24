@@ -35,7 +35,7 @@ const teacherNav = [
 ];
 
 const parentNav = [
-  { title: "Child Dashboard", url: "/parent/dashboard", icon: GraduationCap },
+  { title: "My Child's Dashboard", url: "/parent/dashboard", icon: GraduationCap },
 ];
 
 function AppSidebar() {
@@ -61,16 +61,19 @@ function AppSidebar() {
         </div>
 
         {!collapsed && (
-          <div className="px-4 pb-4">
+          <div className="px-4 pb-4 border-b border-sidebar-border mb-2">
             <p className="text-xs text-sidebar-foreground/60">{schoolInfo.name}</p>
-            <p className="text-xs text-sidebar-primary font-medium">
-              {schoolInfo.session} — {schoolInfo.term}
+            <p className="text-xs text-sidebar-primary font-medium mt-0.5">
+              {schoolInfo.session}
+            </p>
+            <p className="text-xs text-sidebar-foreground/80 mt-0.5">
+              {schoolInfo.term} · {schoolInfo.className}
             </p>
           </div>
         )}
 
         <SidebarGroup>
-          <SidebarGroupLabel>{isTeacher ? "Teacher" : "Parent"}</SidebarGroupLabel>
+          <SidebarGroupLabel>{isTeacher ? "Teacher Menu" : "Parent Menu"}</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {navItems.map((item) => (
@@ -109,9 +112,10 @@ export default function AppLayout({ children }: { children: ReactNode }) {
               <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
                 <User className="w-4 h-4 text-primary" />
               </div>
+              <span className="text-sm font-medium text-foreground hidden sm:block">{schoolInfo.classTeacher}</span>
             </div>
           </header>
-          <main className="flex-1 overflow-auto p-4 md:p-6">{children}</main>
+          <main className="flex-1 overflow-auto p-4 md:p-6 lg:p-8">{children}</main>
         </div>
       </div>
     </SidebarProvider>
