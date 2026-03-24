@@ -29,7 +29,7 @@ export default function ParentDashboard() {
         {/* Greeting */}
         <div>
           <h1 className="text-2xl font-bold text-foreground">
-            Welcome, {selectedStudent.parentName.split(" ")[0]}! 👋
+            Welcome, {selectedStudent.parentName.replace(/^(Mr\.|Mrs\.|Dr\.|Pastor|Chief)\s*/i, "").split(" ")[0]}! 👋
           </h1>
           <p className="text-muted-foreground text-sm mt-1">
             Here's a summary of how {firstName} is doing this term.
