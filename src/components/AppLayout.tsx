@@ -23,6 +23,7 @@ import {
   User,
   FileText,
   GraduationCap,
+  PanelLeftClose,
 } from "lucide-react";
 import logo from "@/assets/classpulse-logo.png";
 import { schoolInfo } from "@/data/mockData";
