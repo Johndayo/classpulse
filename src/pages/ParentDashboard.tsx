@@ -3,12 +3,14 @@ import AppLayout from "@/components/AppLayout";
 import { PulseScore } from "@/components/PulseScore";
 import { RiskBadge } from "@/components/RiskBadge";
 import { TrendIndicator } from "@/components/TrendIndicator";
+import { NotificationBell } from "@/components/NotificationBell";
 import {
   students,
   getStudentTrendData,
   getWeakTopics,
   getAISummary,
   getSupportTips,
+  getParentNotifications,
   schoolInfo,
 } from "@/data/mockData";
 import {
