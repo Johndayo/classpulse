@@ -20,7 +20,7 @@ export default function TeacherLogin() {
       <div className="w-full max-w-md">
         <div className="bg-card border rounded-xl shadow-sm p-8">
           <div className="flex flex-col items-center mb-8">
-            <img src={logo} alt="ClassPulse" className="h-16 sm:h-20 mb-6" />
+            <img src={logo} alt="ClassPulse" className="h-10 sm:h-12 mb-6" />
             <p className="text-muted-foreground text-sm">Track learning. Act early.</p>
           </div>
 
