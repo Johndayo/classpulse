@@ -605,3 +605,92 @@ export function getSupportTips(student: Student): string[] {
     "Offer advanced materials if interest is high",
   ];
 }
+
+// ─────────────────────────────────────────────────────
+// Parent Notifications — risk level changes & updates
+// ─────────────────────────────────────────────────────
+export interface ParentNotification {
+  id: string;
+  type: "risk_change" | "improvement" | "alert" | "info";
+  title: string;
+  message: string;
+  date: string;
+  read: boolean;
+}
+
+export function getParentNotifications(studentId: string): ParentNotification[] {
+  if (studentId === "s1") {
+    return [
+      {
+        id: "n1",
+        type: "risk_change",
+        title: "Risk Level Changed: At Risk",
+        message: "Joshua's risk level has moved from Monitor to At Risk after Quiz 2 results in Mathematics.",
+        date: "Oct 28, 2025",
+        read: false,
+      },
+      {
+        id: "n2",
+        type: "alert",
+        title: "Score Drop in Biology",
+        message: "Joshua scored 25% on Quiz 2 (Nutrition). This is significantly below his previous scores.",
+        date: "Oct 20, 2025",
+        read: false,
+      },
+      {
+        id: "n3",
+        type: "info",
+        title: "Intervention Logged",
+        message: "Mrs. Ekanem has scheduled extra tutorial sessions for Joshua in Mathematics every Wednesday.",
+        date: "Oct 15, 2025",
+        read: true,
+      },
+      {
+        id: "n4",
+        type: "alert",
+        title: "Performance Declining",
+        message: "Joshua's Pulse Score dropped from 52 to 38 over the last 3 assessments. Immediate support recommended.",
+        date: "Oct 10, 2025",
+        read: true,
+      },
+    ];
+  }
+  if (studentId === "s4") {
+    return [
+      {
+        id: "n1",
+        type: "improvement",
+        title: "Risk Level Improved: On Track",
+        message: "Peace has moved from Monitor to On Track! Her scores are trending upward across all subjects.",
+        date: "Oct 28, 2025",
+        read: false,
+      },
+      {
+        id: "n2",
+        type: "improvement",
+        title: "Score Improvement in Biology",
+        message: "Peace scored 75% on her latest Biology quiz — up from 55% on the previous one.",
+        date: "Oct 22, 2025",
+        read: true,
+      },
+      {
+        id: "n3",
+        type: "info",
+        title: "Peer Support Working Well",
+        message: "Mrs. Ekanem reports that the peer support pairing with Sandra Asuquo is showing strong results.",
+        date: "Oct 10, 2025",
+        read: true,
+      },
+    ];
+  }
+  return [
+    {
+      id: "n1",
+      type: "info",
+      title: "Term Report Available",
+      message: "Your child's 1st Term continuous assessment summary is now available.",
+      date: "Oct 30, 2025",
+      read: false,
+    },
+  ];
+}
