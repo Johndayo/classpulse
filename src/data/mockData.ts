@@ -377,51 +377,54 @@ export function getClassWeakTopics() {
 export function getAISummary(student: Student): string {
   const weak = getWeakTopics(student.id);
   const weakest = weak.slice(0, 2).map(w => w.topic).join(" and ");
+  const first = student.name.split(" ")[0];
 
   if (student.riskLevel === "Critical Support Needed") {
-    return `${student.name.split(" ")[0]} needs urgent academic support. Performance is very low across multiple subjects, especially in ${weakest}. Immediate action is needed — extra tutoring, close monitoring, and a meeting with the class teacher are strongly recommended.`;
+    return `${first} is struggling significantly this term. Scores are very low in ${weakest}, and there has been no strong recovery yet. Urgent support is needed — please speak with the class teacher and consider extra tutoring as soon as possible.`;
   }
   if (student.riskLevel === "At Risk") {
-    return `${student.name.split(" ")[0]} is showing a decline in performance this term, especially in ${weakest}. Extra revision and follow-up on the teacher's remedial exercise is recommended this week. Speaking with the class teacher about additional support options would help.`;
+    return `${first} is showing a decline this term, particularly in ${weakest}. Scores have been dropping across recent assessments. We recommend focused revision on weak topics and a check-in with the class teacher about remedial options.`;
   }
   if (student.riskLevel === "Monitor") {
-    return `${student.name.split(" ")[0]} is performing at an average level but needs to strengthen ${weakest}. Consistent daily revision and focused practice on weak topics will help improve performance before the end-of-term exam.`;
+    return `${first} is performing at an average level. There's room to improve in ${weakest}. Regular revision and focused practice on these areas will help strengthen performance before the end-of-term exam.`;
   }
   if (student.trend === "improving") {
-    return `${student.name.split(" ")[0]} is showing good improvement this term. ${weakest ? `Some areas to keep working on include ${weakest}.` : ""} Keep encouraging the positive study habits that are driving this progress.`;
+    return `${first} is making real progress this term — scores are trending upward. ${weakest ? `There's still room to grow in ${weakest}, but the overall direction is positive.` : "Keep it up."} The effort is paying off.`;
   }
-  return `${student.name.split(" ")[0]} is performing well and on track this term. ${weakest ? `Minor areas to strengthen include ${weakest}.` : "No significant weak areas detected."} Keep up the consistent effort.`;
+  return `${first} is performing well and staying consistent. ${weakest ? `${weakest} could use a bit more attention, but overall performance is strong.` : "No weak areas detected."} Great work this term.`;
 }
 
 export function getSupportTips(student: Student): string[] {
+  const first = student.name.split(" ")[0];
+
   if (student.riskLevel === "Critical Support Needed") {
     return [
-      "Schedule a meeting with the class teacher this week",
-      "Create a daily supervised study timetable — at least 1 hour of focused revision",
+      `Arrange a meeting with ${first}'s class teacher this week`,
+      "Set up at least 1 hour of supervised daily study at home",
       "Focus revision on the weakest topics shown above",
-      "Consider engaging a private tutor, especially for Mathematics",
-      "Encourage and motivate — avoid punishing poor results",
+      "Consider hiring a tutor, especially for Mathematics",
+      "Be encouraging — avoid punishment for poor scores",
     ];
   }
   if (student.riskLevel === "At Risk") {
     return [
-      "Encourage 30 minutes of guided revision in the weakest topics this week",
+      `Help ${first} revise weak topics for 30 minutes each evening`,
       "Confirm that remedial class attendance is regular",
-      "Ask the class teacher about the student's classroom participation",
-      "Help your child practise with textbook exercises on weak topics",
+      "Ask the class teacher how participation has been in class",
+      "Use textbook exercises to practise the topics flagged above",
     ];
   }
   if (student.riskLevel === "Monitor") {
     return [
-      "Encourage 30 minutes of daily revision",
-      "Ask your child to practise exercises on weak topics",
-      "Check homework completion regularly",
+      "Encourage 30 minutes of focused revision daily",
+      "Ask about any topics that feel difficult in class",
+      "Check that homework is being completed on time",
       "Attend the next parent-teacher meeting for an update",
     ];
   }
   return [
-    "Continue encouraging good study habits",
-    "Celebrate effort and consistency",
-    "Explore advanced practice materials if your child shows interest",
+    "Keep encouraging consistent study habits",
+    "Celebrate the effort, not just the results",
+    "Offer advanced materials if interest is high",
   ];
 }
