@@ -55,208 +55,377 @@ export const schoolInfo = {
   classTeacher: "Mrs. Ekanem",
 };
 
-// 12 students per seed spec with correct names and patterns
+// ─────────────────────────────────────────────────────
+// 12 STUDENTS — each with a distinct, demo-ready story
+// ─────────────────────────────────────────────────────
+//
+// STAR STORIES (highlight during demo):
+//   Joshua Ekanem  — "The Declining Student" — started strong, now At Risk
+//   Peace Archibong — "The Comeback Kid"     — was failing, now On Track after intervention
+//   Kelvin Essien   — "The Silent Crisis"    — persistently critical, minimal recovery
+//   Miriam Bassey   — "Falling Through Cracks" — critical, peer support not enough
+//
+// SUPPORTING CAST:
+//   Daniel Effiong  — class star, stable high performer
+//   Sandra Asuquo   — strong and improving
+//   Esther Duke     — solid On Track
+//   David Otu       — borderline Monitor, could go either way
+//   Anita Okon      — average Monitor, inconsistent
+//   Michael Edet    — declining into At Risk
+//   Emmanuel Ita    — At Risk, declining across subjects
+//   Favour James    — Monitor, holding steady
+
 export const students: Student[] = [
-  // DECLINING — Joshua Ekanem (At Risk)
-  { id: "s1", name: "Joshua Ekanem", gender: "M", admissionNo: "BFC/2024/001", pulseScore: 42, riskLevel: "At Risk", averageScore: 46, trend: "declining", parentName: "Mr. Ekanem Bassey", parentPhone: "0803-456-7890" },
-  // CRITICAL — Miriam Bassey
-  { id: "s2", name: "Miriam Bassey", gender: "F", admissionNo: "BFC/2024/002", pulseScore: 28, riskLevel: "Critical Support Needed", averageScore: 31, trend: "declining", parentName: "Mrs. Bassey Arit", parentPhone: "0806-321-4567" },
-  // STABLE STRONG — Daniel Effiong (On Track)
-  { id: "s3", name: "Daniel Effiong", gender: "M", admissionNo: "BFC/2024/003", pulseScore: 88, riskLevel: "On Track", averageScore: 85, trend: "stable", parentName: "Mr. Effiong Okon", parentPhone: "0805-111-2233" },
-  // IMPROVING — Peace Archibong (Monitor → On Track)
-  { id: "s4", name: "Peace Archibong", gender: "F", admissionNo: "BFC/2024/004", pulseScore: 71, riskLevel: "On Track", averageScore: 67, trend: "improving", parentName: "Mrs. Archibong Eno", parentPhone: "0807-222-3344" },
-  // On Track
-  { id: "s5", name: "Esther Duke", gender: "F", admissionNo: "BFC/2024/005", pulseScore: 82, riskLevel: "On Track", averageScore: 79, trend: "stable", parentName: "Mr. Duke Effiong", parentPhone: "0802-333-4455" },
-  // Monitor
-  { id: "s6", name: "David Otu", gender: "M", admissionNo: "BFC/2024/006", pulseScore: 58, riskLevel: "Monitor", averageScore: 55, trend: "stable", parentName: "Mrs. Otu Grace", parentPhone: "0809-444-5566" },
-  // On Track
-  { id: "s7", name: "Sandra Asuquo", gender: "F", admissionNo: "BFC/2024/007", pulseScore: 85, riskLevel: "On Track", averageScore: 82, trend: "improving", parentName: "Mr. Asuquo Ita", parentPhone: "0814-555-6677" },
-  // At Risk
-  { id: "s8", name: "Michael Edet", gender: "M", admissionNo: "BFC/2024/008", pulseScore: 39, riskLevel: "At Risk", averageScore: 40, trend: "declining", parentName: "Mr. Edet Okon", parentPhone: "0810-666-7788" },
-  // Monitor
-  { id: "s9", name: "Anita Okon", gender: "F", admissionNo: "BFC/2024/009", pulseScore: 62, riskLevel: "Monitor", averageScore: 59, trend: "stable", parentName: "Mrs. Okon Emem", parentPhone: "0808-777-8899" },
-  // At Risk
-  { id: "s10", name: "Emmanuel Ita", gender: "M", admissionNo: "BFC/2024/010", pulseScore: 44, riskLevel: "At Risk", averageScore: 43, trend: "declining", parentName: "Mr. Ita Sunday", parentPhone: "0813-888-9900" },
-  // Monitor
-  { id: "s11", name: "Favour James", gender: "F", admissionNo: "BFC/2024/011", pulseScore: 63, riskLevel: "Monitor", averageScore: 60, trend: "stable", parentName: "Pastor James Udo", parentPhone: "0811-999-0011" },
-  // Critical Support Needed
-  { id: "s12", name: "Kelvin Essien", gender: "M", admissionNo: "BFC/2024/012", pulseScore: 25, riskLevel: "Critical Support Needed", averageScore: 28, trend: "declining", parentName: "Mr. Essien Etim", parentPhone: "0815-000-1122" },
+  // ── DECLINING STAR ──
+  { id: "s1", name: "Joshua Ekanem", gender: "M", admissionNo: "BFC/2024/001",
+    pulseScore: 38, riskLevel: "At Risk", averageScore: 44, trend: "declining",
+    parentName: "Mr. Ekanem Bassey", parentPhone: "0803-456-7890" },
+
+  // ── CRITICAL — persistent low ──
+  { id: "s2", name: "Miriam Bassey", gender: "F", admissionNo: "BFC/2024/002",
+    pulseScore: 22, riskLevel: "Critical Support Needed", averageScore: 29, trend: "declining",
+    parentName: "Mrs. Arit Bassey", parentPhone: "0806-321-4567" },
+
+  // ── CLASS STAR — consistent excellence ──
+  { id: "s3", name: "Daniel Effiong", gender: "M", admissionNo: "BFC/2024/003",
+    pulseScore: 91, riskLevel: "On Track", averageScore: 87, trend: "stable",
+    parentName: "Mr. Okon Effiong", parentPhone: "0805-111-2233" },
+
+  // ── COMEBACK KID — improving dramatically after intervention ──
+  { id: "s4", name: "Peace Archibong", gender: "F", admissionNo: "BFC/2024/004",
+    pulseScore: 74, riskLevel: "On Track", averageScore: 68, trend: "improving",
+    parentName: "Mrs. Eno Archibong", parentPhone: "0807-222-3344" },
+
+  // ── ON TRACK — solid ──
+  { id: "s5", name: "Esther Duke", gender: "F", admissionNo: "BFC/2024/005",
+    pulseScore: 83, riskLevel: "On Track", averageScore: 78, trend: "stable",
+    parentName: "Mr. Effiong Duke", parentPhone: "0802-333-4455" },
+
+  // ── MONITOR — borderline, could slip ──
+  { id: "s6", name: "David Otu", gender: "M", admissionNo: "BFC/2024/006",
+    pulseScore: 55, riskLevel: "Monitor", averageScore: 53, trend: "stable",
+    parentName: "Mrs. Grace Otu", parentPhone: "0809-444-5566" },
+
+  // ── ON TRACK — strong and rising ──
+  { id: "s7", name: "Sandra Asuquo", gender: "F", admissionNo: "BFC/2024/007",
+    pulseScore: 86, riskLevel: "On Track", averageScore: 83, trend: "improving",
+    parentName: "Mr. Ita Asuquo", parentPhone: "0814-555-6677" },
+
+  // ── AT RISK — declining ──
+  { id: "s8", name: "Michael Edet", gender: "M", admissionNo: "BFC/2024/008",
+    pulseScore: 35, riskLevel: "At Risk", averageScore: 38, trend: "declining",
+    parentName: "Mr. Okon Edet", parentPhone: "0810-666-7788" },
+
+  // ── MONITOR — inconsistent ──
+  { id: "s9", name: "Anita Okon", gender: "F", admissionNo: "BFC/2024/009",
+    pulseScore: 60, riskLevel: "Monitor", averageScore: 57, trend: "stable",
+    parentName: "Mrs. Emem Okon", parentPhone: "0808-777-8899" },
+
+  // ── AT RISK — declining across subjects ──
+  { id: "s10", name: "Emmanuel Ita", gender: "M", admissionNo: "BFC/2024/010",
+    pulseScore: 40, riskLevel: "At Risk", averageScore: 41, trend: "declining",
+    parentName: "Mr. Sunday Ita", parentPhone: "0813-888-9900" },
+
+  // ── MONITOR — steady average ──
+  { id: "s11", name: "Favour James", gender: "F", admissionNo: "BFC/2024/011",
+    pulseScore: 61, riskLevel: "Monitor", averageScore: 58, trend: "stable",
+    parentName: "Pastor Udo James", parentPhone: "0811-999-0011" },
+
+  // ── CRITICAL — lowest in class ──
+  { id: "s12", name: "Kelvin Essien", gender: "M", admissionNo: "BFC/2024/012",
+    pulseScore: 18, riskLevel: "Critical Support Needed", averageScore: 24, trend: "declining",
+    parentName: "Mr. Etim Essien", parentPhone: "0815-000-1122" },
 ];
 
 // Risk distribution: On Track 4, Monitor 3, At Risk 3, Critical 2
 
+// ─────────────────────────────────────────────────────
+// 10 ASSESSMENTS — more data points = richer trend lines
+// ─────────────────────────────────────────────────────
 export const assessments: Assessment[] = [
-  // Mathematics
+  // Mathematics — 4 assessments showing progression
   { id: "a1", title: "Quiz 1", subject: "Mathematics", topic: "Algebraic Expressions", date: "2025-09-15", term: "1st Term", maxScore: 20 },
-  { id: "a2", title: "Quiz 2", subject: "Mathematics", topic: "Word Problems", date: "2025-10-06", term: "1st Term", maxScore: 20 },
-  { id: "a3", title: "Mid-Term Test", subject: "Mathematics", topic: "Geometry", date: "2025-10-20", term: "1st Term", maxScore: 40 },
-  // English Language
-  { id: "a4", title: "Class Test", subject: "English Language", topic: "Comprehension", date: "2025-09-18", term: "1st Term", maxScore: 20 },
-  { id: "a5", title: "Quiz 1", subject: "English Language", topic: "Summary Writing", date: "2025-10-10", term: "1st Term", maxScore: 20 },
-  // Biology
+  { id: "a2", title: "Quiz 2", subject: "Mathematics", topic: "Word Problems", date: "2025-10-01", term: "1st Term", maxScore: 20 },
+  { id: "a3", title: "Mid-Term Test", subject: "Mathematics", topic: "Quadratic Equations", date: "2025-10-20", term: "1st Term", maxScore: 40 },
+  { id: "a8", title: "Quiz 3", subject: "Mathematics", topic: "Geometry", date: "2025-11-04", term: "1st Term", maxScore: 20 },
+
+  // English Language — 3 assessments
+  { id: "a4", title: "Class Test 1", subject: "English Language", topic: "Comprehension", date: "2025-09-18", term: "1st Term", maxScore: 20 },
+  { id: "a5", title: "Quiz 1", subject: "English Language", topic: "Summary Writing", date: "2025-10-08", term: "1st Term", maxScore: 20 },
+  { id: "a9", title: "Mid-Term Test", subject: "English Language", topic: "Lexis and Structure", date: "2025-10-22", term: "1st Term", maxScore: 40 },
+
+  // Biology — 3 assessments
   { id: "a6", title: "Quiz 1", subject: "Biology", topic: "Cell Structure", date: "2025-09-22", term: "1st Term", maxScore: 20 },
-  { id: "a7", title: "Class Test", subject: "Biology", topic: "Nutrition", date: "2025-10-15", term: "1st Term", maxScore: 20 },
+  { id: "a7", title: "Class Test 1", subject: "Biology", topic: "Nutrition", date: "2025-10-14", term: "1st Term", maxScore: 20 },
+  { id: "a10", title: "Quiz 2", subject: "Biology", topic: "Cell Division", date: "2025-11-01", term: "1st Term", maxScore: 20 },
 ];
 
+// ─────────────────────────────────────────────────────
+// SCORES — each student has 10 data points
+// Percentages noted in comments for verification
+// ─────────────────────────────────────────────────────
 export const scores: Score[] = [
-  // s1 - Joshua Ekanem — DECLINING (68→59→47 pattern in Math)
-  { studentId: "s1", assessmentId: "a1", score: 14 }, // 70%
-  { studentId: "s1", assessmentId: "a2", score: 12 }, // 60%
-  { studentId: "s1", assessmentId: "a3", score: 19 }, // 47%
-  { studentId: "s1", assessmentId: "a4", score: 10 }, // 50%
-  { studentId: "s1", assessmentId: "a5", score: 9 },  // 45%
-  { studentId: "s1", assessmentId: "a6", score: 10 }, // 50%
-  { studentId: "s1", assessmentId: "a7", score: 8 },  // 40%
+  // ────── s1 Joshua Ekanem — DECLINING: 75→65→50→40→55→40→38→45→35→30 ──────
+  // Started well, steady fall. Clear story of a once-capable student losing ground.
+  { studentId: "s1", assessmentId: "a1", score: 15 }, // 75%
+  { studentId: "s1", assessmentId: "a2", score: 13 }, // 65%
+  { studentId: "s1", assessmentId: "a3", score: 20 }, // 50%
+  { studentId: "s1", assessmentId: "a8", score: 8 },  // 40%
+  { studentId: "s1", assessmentId: "a4", score: 11 }, // 55%
+  { studentId: "s1", assessmentId: "a5", score: 8 },  // 40%
+  { studentId: "s1", assessmentId: "a9", score: 15 }, // 38%
+  { studentId: "s1", assessmentId: "a6", score: 9 },  // 45%
+  { studentId: "s1", assessmentId: "a7", score: 7 },  // 35%
+  { studentId: "s1", assessmentId: "a10", score: 6 }, // 30%
 
-  // s2 - Miriam Bassey — CRITICAL (low across all)
-  { studentId: "s2", assessmentId: "a1", score: 7 },  // 35%
+  // ────── s2 Miriam Bassey — CRITICAL: 30→25→20→25→35→30→23→25→20→22 ──────
+  // Persistently low across every subject. No recovery trend.
+  { studentId: "s2", assessmentId: "a1", score: 6 },  // 30%
   { studentId: "s2", assessmentId: "a2", score: 5 },  // 25%
-  { studentId: "s2", assessmentId: "a3", score: 10 }, // 25%
-  { studentId: "s2", assessmentId: "a4", score: 6 },  // 30%
-  { studentId: "s2", assessmentId: "a5", score: 7 },  // 35%
-  { studentId: "s2", assessmentId: "a6", score: 6 },  // 30%
-  { studentId: "s2", assessmentId: "a7", score: 7 },  // 35%
+  { studentId: "s2", assessmentId: "a3", score: 8 },  // 20%
+  { studentId: "s2", assessmentId: "a8", score: 5 },  // 25%
+  { studentId: "s2", assessmentId: "a4", score: 7 },  // 35%
+  { studentId: "s2", assessmentId: "a5", score: 6 },  // 30%
+  { studentId: "s2", assessmentId: "a9", score: 9 },  // 23%
+  { studentId: "s2", assessmentId: "a6", score: 5 },  // 25%
+  { studentId: "s2", assessmentId: "a7", score: 4 },  // 20%
+  { studentId: "s2", assessmentId: "a10", score: 4 }, // 20% (lowest in class, dropped further)
 
-  // s3 - Daniel Effiong — STABLE STRONG
+  // ────── s3 Daniel Effiong — STABLE STAR: 90→85→88→90→85→80→85→90→85→90 ──────
+  // Consistently top of class. The benchmark.
   { studentId: "s3", assessmentId: "a1", score: 18 }, // 90%
   { studentId: "s3", assessmentId: "a2", score: 17 }, // 85%
-  { studentId: "s3", assessmentId: "a3", score: 34 }, // 85%
+  { studentId: "s3", assessmentId: "a3", score: 35 }, // 88%
+  { studentId: "s3", assessmentId: "a8", score: 18 }, // 90%
   { studentId: "s3", assessmentId: "a4", score: 17 }, // 85%
   { studentId: "s3", assessmentId: "a5", score: 16 }, // 80%
+  { studentId: "s3", assessmentId: "a9", score: 34 }, // 85%
   { studentId: "s3", assessmentId: "a6", score: 18 }, // 90%
   { studentId: "s3", assessmentId: "a7", score: 17 }, // 85%
+  { studentId: "s3", assessmentId: "a10", score: 18 }, // 90%
 
-  // s4 - Peace Archibong — IMPROVING (42→55→69 pattern)
-  { studentId: "s4", assessmentId: "a1", score: 8 },  // 40%
-  { studentId: "s4", assessmentId: "a2", score: 11 }, // 55%
-  { studentId: "s4", assessmentId: "a3", score: 28 }, // 70%
+  // ────── s4 Peace Archibong — IMPROVING: 35→40→45→55→50→55→60→55→65→75 ──────
+  // Was At Risk early in term. After intervention (revision assignment + extra practice),
+  // scores climbed steadily. The success story.
+  { studentId: "s4", assessmentId: "a1", score: 7 },  // 35%
+  { studentId: "s4", assessmentId: "a2", score: 8 },  // 40%
+  { studentId: "s4", assessmentId: "a3", score: 18 }, // 45%
+  { studentId: "s4", assessmentId: "a8", score: 11 }, // 55%
   { studentId: "s4", assessmentId: "a4", score: 10 }, // 50%
-  { studentId: "s4", assessmentId: "a5", score: 13 }, // 65%
-  { studentId: "s4", assessmentId: "a6", score: 12 }, // 60%
-  { studentId: "s4", assessmentId: "a7", score: 16 }, // 80%
+  { studentId: "s4", assessmentId: "a5", score: 11 }, // 55%
+  { studentId: "s4", assessmentId: "a9", score: 24 }, // 60%
+  { studentId: "s4", assessmentId: "a6", score: 11 }, // 55%
+  { studentId: "s4", assessmentId: "a7", score: 13 }, // 65%
+  { studentId: "s4", assessmentId: "a10", score: 15 }, // 75%
 
-  // s5 - Esther Duke — On Track, stable high
-  { studentId: "s5", assessmentId: "a1", score: 16 },
-  { studentId: "s5", assessmentId: "a2", score: 16 },
-  { studentId: "s5", assessmentId: "a3", score: 32 },
-  { studentId: "s5", assessmentId: "a4", score: 16 },
-  { studentId: "s5", assessmentId: "a5", score: 15 },
-  { studentId: "s5", assessmentId: "a6", score: 16 },
-  { studentId: "s5", assessmentId: "a7", score: 16 },
+  // ────── s5 Esther Duke — ON TRACK: 80→75→80→80→75→75→78→80→80→78 ──────
+  { studentId: "s5", assessmentId: "a1", score: 16 }, // 80%
+  { studentId: "s5", assessmentId: "a2", score: 15 }, // 75%
+  { studentId: "s5", assessmentId: "a3", score: 32 }, // 80%
+  { studentId: "s5", assessmentId: "a8", score: 16 }, // 80%
+  { studentId: "s5", assessmentId: "a4", score: 15 }, // 75%
+  { studentId: "s5", assessmentId: "a5", score: 15 }, // 75%
+  { studentId: "s5", assessmentId: "a9", score: 31 }, // 78%
+  { studentId: "s5", assessmentId: "a6", score: 16 }, // 80%
+  { studentId: "s5", assessmentId: "a7", score: 16 }, // 80%
+  { studentId: "s5", assessmentId: "a10", score: 16 }, // 80% (dropped 2% in summary writing)
 
-  // s6 - David Otu — Monitor, middling
-  { studentId: "s6", assessmentId: "a1", score: 11 },
-  { studentId: "s6", assessmentId: "a2", score: 11 },
-  { studentId: "s6", assessmentId: "a3", score: 22 },
-  { studentId: "s6", assessmentId: "a4", score: 11 },
-  { studentId: "s6", assessmentId: "a5", score: 10 },
-  { studentId: "s6", assessmentId: "a6", score: 12 },
-  { studentId: "s6", assessmentId: "a7", score: 11 },
+  // ────── s6 David Otu — MONITOR: 55→50→55→50→55→50→53→55→50→55 ──────
+  // Borderline. Not failing, but not improving. Could go either way.
+  { studentId: "s6", assessmentId: "a1", score: 11 }, // 55%
+  { studentId: "s6", assessmentId: "a2", score: 10 }, // 50%
+  { studentId: "s6", assessmentId: "a3", score: 22 }, // 55%
+  { studentId: "s6", assessmentId: "a8", score: 10 }, // 50%
+  { studentId: "s6", assessmentId: "a4", score: 11 }, // 55%
+  { studentId: "s6", assessmentId: "a5", score: 10 }, // 50%
+  { studentId: "s6", assessmentId: "a9", score: 21 }, // 53%
+  { studentId: "s6", assessmentId: "a6", score: 11 }, // 55%
+  { studentId: "s6", assessmentId: "a7", score: 10 }, // 50%
+  { studentId: "s6", assessmentId: "a10", score: 11 }, // 55%
 
-  // s7 - Sandra Asuquo — On Track, improving
-  { studentId: "s7", assessmentId: "a1", score: 15 },
-  { studentId: "s7", assessmentId: "a2", score: 17 },
-  { studentId: "s7", assessmentId: "a3", score: 34 },
-  { studentId: "s7", assessmentId: "a4", score: 16 },
-  { studentId: "s7", assessmentId: "a5", score: 17 },
-  { studentId: "s7", assessmentId: "a6", score: 16 },
-  { studentId: "s7", assessmentId: "a7", score: 17 },
+  // ────── s7 Sandra Asuquo — ON TRACK, IMPROVING: 75→80→80→85→80→85→83→80→85→90 ──────
+  { studentId: "s7", assessmentId: "a1", score: 15 }, // 75%
+  { studentId: "s7", assessmentId: "a2", score: 16 }, // 80%
+  { studentId: "s7", assessmentId: "a3", score: 32 }, // 80%
+  { studentId: "s7", assessmentId: "a8", score: 17 }, // 85%
+  { studentId: "s7", assessmentId: "a4", score: 16 }, // 80%
+  { studentId: "s7", assessmentId: "a5", score: 17 }, // 85%
+  { studentId: "s7", assessmentId: "a9", score: 33 }, // 83%
+  { studentId: "s7", assessmentId: "a6", score: 16 }, // 80%
+  { studentId: "s7", assessmentId: "a7", score: 17 }, // 85%
+  { studentId: "s7", assessmentId: "a10", score: 18 }, // 90%
 
-  // s8 - Michael Edet — At Risk, declining
-  { studentId: "s8", assessmentId: "a1", score: 10 },
-  { studentId: "s8", assessmentId: "a2", score: 8 },
-  { studentId: "s8", assessmentId: "a3", score: 14 },
-  { studentId: "s8", assessmentId: "a4", score: 8 },
-  { studentId: "s8", assessmentId: "a5", score: 7 },
-  { studentId: "s8", assessmentId: "a6", score: 9 },
-  { studentId: "s8", assessmentId: "a7", score: 7 },
+  // ────── s8 Michael Edet — AT RISK, DECLINING: 55→50→45→35→45→40→35→40→35→30 ──────
+  // Similar arc to Joshua but started lower. No intervention yet.
+  { studentId: "s8", assessmentId: "a1", score: 11 }, // 55%
+  { studentId: "s8", assessmentId: "a2", score: 10 }, // 50%
+  { studentId: "s8", assessmentId: "a3", score: 18 }, // 45%
+  { studentId: "s8", assessmentId: "a8", score: 7 },  // 35%
+  { studentId: "s8", assessmentId: "a4", score: 9 },  // 45%
+  { studentId: "s8", assessmentId: "a5", score: 8 },  // 40%
+  { studentId: "s8", assessmentId: "a9", score: 14 }, // 35%
+  { studentId: "s8", assessmentId: "a6", score: 8 },  // 40%
+  { studentId: "s8", assessmentId: "a7", score: 7 },  // 35%
+  { studentId: "s8", assessmentId: "a10", score: 6 }, // 30%
 
-  // s9 - Anita Okon — Monitor
-  { studentId: "s9", assessmentId: "a1", score: 12 },
-  { studentId: "s9", assessmentId: "a2", score: 12 },
-  { studentId: "s9", assessmentId: "a3", score: 24 },
-  { studentId: "s9", assessmentId: "a4", score: 12 },
-  { studentId: "s9", assessmentId: "a5", score: 11 },
-  { studentId: "s9", assessmentId: "a6", score: 12 },
-  { studentId: "s9", assessmentId: "a7", score: 12 },
+  // ────── s9 Anita Okon — MONITOR: 60→55→60→55→65→55→58→60→55→60 ──────
+  // Inconsistent — bounces between 55-65. Needs focus.
+  { studentId: "s9", assessmentId: "a1", score: 12 }, // 60%
+  { studentId: "s9", assessmentId: "a2", score: 11 }, // 55%
+  { studentId: "s9", assessmentId: "a3", score: 24 }, // 60%
+  { studentId: "s9", assessmentId: "a8", score: 11 }, // 55%
+  { studentId: "s9", assessmentId: "a4", score: 13 }, // 65%
+  { studentId: "s9", assessmentId: "a5", score: 11 }, // 55%
+  { studentId: "s9", assessmentId: "a9", score: 23 }, // 58%
+  { studentId: "s9", assessmentId: "a6", score: 12 }, // 60%
+  { studentId: "s9", assessmentId: "a7", score: 11 }, // 55%
+  { studentId: "s9", assessmentId: "a10", score: 12 }, // 60%
 
-  // s10 - Emmanuel Ita — At Risk, declining
-  { studentId: "s10", assessmentId: "a1", score: 10 },
-  { studentId: "s10", assessmentId: "a2", score: 8 },
-  { studentId: "s10", assessmentId: "a3", score: 15 },
-  { studentId: "s10", assessmentId: "a4", score: 9 },
-  { studentId: "s10", assessmentId: "a5", score: 8 },
-  { studentId: "s10", assessmentId: "a6", score: 10 },
-  { studentId: "s10", assessmentId: "a7", score: 7 },
+  // ────── s10 Emmanuel Ita — AT RISK, DECLINING: 55→50→45→40→50→45→40→45→35→30 ──────
+  { studentId: "s10", assessmentId: "a1", score: 11 }, // 55%
+  { studentId: "s10", assessmentId: "a2", score: 10 }, // 50%
+  { studentId: "s10", assessmentId: "a3", score: 18 }, // 45%
+  { studentId: "s10", assessmentId: "a8", score: 8 },  // 40%
+  { studentId: "s10", assessmentId: "a4", score: 10 }, // 50%
+  { studentId: "s10", assessmentId: "a5", score: 9 },  // 45%
+  { studentId: "s10", assessmentId: "a9", score: 16 }, // 40%
+  { studentId: "s10", assessmentId: "a6", score: 9 },  // 45%
+  { studentId: "s10", assessmentId: "a7", score: 7 },  // 35%
+  { studentId: "s10", assessmentId: "a10", score: 6 }, // 30%
 
-  // s11 - Favour James — Monitor
-  { studentId: "s11", assessmentId: "a1", score: 12 },
-  { studentId: "s11", assessmentId: "a2", score: 12 },
-  { studentId: "s11", assessmentId: "a3", score: 24 },
-  { studentId: "s11", assessmentId: "a4", score: 12 },
-  { studentId: "s11", assessmentId: "a5", score: 12 },
-  { studentId: "s11", assessmentId: "a6", score: 13 },
-  { studentId: "s11", assessmentId: "a7", score: 12 },
+  // ────── s11 Favour James — MONITOR: 60→60→58→60→60→55→58→60→60→55 ──────
+  { studentId: "s11", assessmentId: "a1", score: 12 }, // 60%
+  { studentId: "s11", assessmentId: "a2", score: 12 }, // 60%
+  { studentId: "s11", assessmentId: "a3", score: 23 }, // 58%
+  { studentId: "s11", assessmentId: "a8", score: 12 }, // 60%
+  { studentId: "s11", assessmentId: "a4", score: 12 }, // 60%
+  { studentId: "s11", assessmentId: "a5", score: 11 }, // 55%
+  { studentId: "s11", assessmentId: "a9", score: 23 }, // 58%
+  { studentId: "s11", assessmentId: "a6", score: 12 }, // 60%
+  { studentId: "s11", assessmentId: "a7", score: 12 }, // 60%
+  { studentId: "s11", assessmentId: "a10", score: 11 }, // 55%
 
-  // s12 - Kelvin Essien — Critical, very low
-  { studentId: "s12", assessmentId: "a1", score: 6 },
-  { studentId: "s12", assessmentId: "a2", score: 4 },
-  { studentId: "s12", assessmentId: "a3", score: 8 },
-  { studentId: "s12", assessmentId: "a4", score: 5 },
-  { studentId: "s12", assessmentId: "a5", score: 6 },
-  { studentId: "s12", assessmentId: "a6", score: 5 },
-  { studentId: "s12", assessmentId: "a7", score: 6 },
+  // ────── s12 Kelvin Essien — CRITICAL: 30→25→20→15→25→20→18→25→20→15 ──────
+  // Lowest in class. Scores never cross 30%. Urgent.
+  { studentId: "s12", assessmentId: "a1", score: 6 },  // 30%
+  { studentId: "s12", assessmentId: "a2", score: 5 },  // 25%
+  { studentId: "s12", assessmentId: "a3", score: 8 },  // 20%
+  { studentId: "s12", assessmentId: "a8", score: 3 },  // 15%
+  { studentId: "s12", assessmentId: "a4", score: 5 },  // 25%
+  { studentId: "s12", assessmentId: "a5", score: 4 },  // 20%
+  { studentId: "s12", assessmentId: "a9", score: 7 },  // 18%
+  { studentId: "s12", assessmentId: "a6", score: 5 },  // 25%
+  { studentId: "s12", assessmentId: "a7", score: 4 },  // 20%
+  { studentId: "s12", assessmentId: "a10", score: 3 }, // 15%
 ];
 
+// ─────────────────────────────────────────────────────
+// INTERVENTIONS — realistic, timestamped, with outcomes
+// ─────────────────────────────────────────────────────
 export const interventions: Intervention[] = [
+  // ── Joshua Ekanem — 3 interventions showing escalation ──
   {
     id: "i1",
     studentId: "s1",
-    date: "2025-10-08",
+    date: "2025-10-02",
     type: "Remedial Class",
-    note: "Enrolled Joshua in after-school Mathematics remedial sessions focusing on Algebraic Expressions. He will attend Tuesdays and Thursdays for 4 weeks.",
+    note: "Enrolled Joshua in after-school Mathematics remedial sessions (Tuesdays & Thursdays) focusing on Algebraic Expressions and Word Problems. He missed 70% on Quiz 1 but dropped to 65% on Quiz 2.",
     teacher: "Mrs. Ekanem",
-    followUpDate: "2025-11-05",
-    outcome: "Slight improvement in class participation but scores still declining. Continue remedial.",
+    followUpDate: "2025-10-21",
+    outcome: "Attended 3 of 6 sessions. Mid-Term score dropped to 50%. Remedial alone is not enough — escalating.",
   },
   {
     id: "i2",
     studentId: "s1",
     date: "2025-10-22",
     type: "Parent Follow-up",
-    note: "Called Joshua's father to discuss declining Mathematics performance. Father agreed to supervise 30 minutes of daily revision at home.",
+    note: "Called Joshua's father to discuss the continued decline — from 75% in September to 50% at Mid-Term. Father confirmed Joshua spends evenings watching TV instead of studying. Agreed to enforce 1 hour of supervised revision daily.",
     teacher: "Mrs. Ekanem",
-    followUpDate: "2025-11-08",
+    followUpDate: "2025-11-10",
+    outcome: "Father reports Joshua now revises in the evenings, but most recent Quiz 3 score was 40%. Will continue monitoring.",
   },
   {
     id: "i3",
-    studentId: "s2",
-    date: "2025-10-15",
-    type: "Extra Tutoring",
-    note: "Paired Miriam with Daniel Effiong for peer-assisted learning in Mathematics and English. Scheduled 3 sessions per week during break time.",
+    studentId: "s1",
+    date: "2025-11-05",
+    type: "Counselling",
+    note: "One-on-one session with Joshua. He admitted he finds Quadratic Equations very confusing and feels embarrassed to ask questions in class. Encouraged him to attend the remedial sessions consistently and ask questions during break.",
     teacher: "Mrs. Ekanem",
-    followUpDate: "2025-11-12",
-    outcome: "Miriam's confidence has improved but scores remain very low. Recommend formal tutoring.",
+    followUpDate: "2025-11-18",
   },
+
+  // ── Peace Archibong — SUCCESS STORY ──
   {
     id: "i4",
     studentId: "s4",
-    date: "2025-09-25",
+    date: "2025-09-20",
     type: "Revision Assignment",
-    note: "Gave Peace additional practice worksheets on Algebraic Expressions after she scored 40% on Quiz 1. Scheduled check-in after Mid-Term.",
+    note: "Peace scored only 35% on Mathematics Quiz 1. Gave her additional practice worksheets on Algebraic Expressions with worked examples. Scheduled weekly check-in every Friday after school.",
     teacher: "Mrs. Ekanem",
-    followUpDate: "2025-10-21",
-    outcome: "Peace improved from 40% to 70% in Mathematics Mid-Term. Intervention is working well.",
+    followUpDate: "2025-10-04",
+    outcome: "Peace completed all worksheets. Quiz 2 score improved to 40%. Small progress — continuing support.",
   },
   {
     id: "i5",
-    studentId: "s12",
-    date: "2025-10-20",
-    type: "Parent Follow-up",
-    note: "Invited Kelvin's parents for a meeting. Discussed critical performance across all subjects. Parents agreed to engage a private tutor.",
+    studentId: "s4",
+    date: "2025-10-05",
+    type: "Peer Support",
+    note: "Paired Peace with Sandra Asuquo for peer-assisted learning during break time, 3 times per week. Sandra helps Peace with Mathematics and Biology topics she finds difficult.",
     teacher: "Mrs. Ekanem",
+    followUpDate: "2025-10-25",
+    outcome: "Excellent progress. Peace's Mid-Term Mathematics score rose to 45%, then Quiz 3 hit 55%. Biology improved from 55% to 65%. Peer support is working well — Peace is more confident in class.",
   },
+  {
+    id: "i6",
+    studentId: "s4",
+    date: "2025-10-26",
+    type: "Parent Follow-up",
+    note: "Called Mrs. Archibong to share the good news about Peace's improvement. Mother was relieved and agreed to continue providing a quiet study space at home. Discussed maintaining momentum through the rest of term.",
+    teacher: "Mrs. Ekanem",
+    outcome: "Mother confirmed Peace now studies for 45 minutes each evening voluntarily. Latest Biology quiz: 75%.",
+  },
+
+  // ── Miriam Bassey — CRITICAL, intervention attempted ──
+  {
+    id: "i7",
+    studentId: "s2",
+    date: "2025-10-10",
+    type: "Extra Tutoring",
+    note: "Paired Miriam with Daniel Effiong for peer-assisted learning in Mathematics and English during break time, 3 sessions per week. Miriam's scores are consistently below 35% across all subjects.",
+    teacher: "Mrs. Ekanem",
+    followUpDate: "2025-11-01",
+    outcome: "Miriam's confidence has slightly improved but scores remain very low (20-30% range). Peer support is not sufficient — formal external tutoring recommended.",
+  },
+  {
+    id: "i8",
+    studentId: "s2",
+    date: "2025-11-02",
+    type: "Parent Follow-up",
+    note: "Invited Mrs. Bassey for a face-to-face meeting. Showed her Miriam's Pulse Score (22) and declining trend chart. Discussed the urgency of getting Miriam a professional tutor, especially for Mathematics and English Comprehension.",
+    teacher: "Mrs. Ekanem",
+    followUpDate: "2025-11-15",
+  },
+
+  // ── Kelvin Essien — CRITICAL, minimal support so far ──
+  {
+    id: "i9",
+    studentId: "s12",
+    date: "2025-10-21",
+    type: "Parent Follow-up",
+    note: "Invited Kelvin's parents for a meeting. Showed them his Pulse Score (18) and explained that his scores have never exceeded 30% in any subject this term. Parents seemed surprised by the severity. They agreed to engage a private tutor starting next week.",
+    teacher: "Mrs. Ekanem",
+    followUpDate: "2025-11-10",
+    outcome: "Parents hired a tutor but Kelvin has only attended 2 sessions so far. Latest scores still at 15%. Situation remains critical.",
+  },
+
+  // ── Michael Edet — AT RISK, no intervention yet (gap for demo) ──
+  // No interventions logged — demonstrates the gap ClassPulse is designed to close.
+  // Teacher can demo logging a new intervention for Michael during the presentation.
 ];
+
+// ─────────────────────────────────────────────────────
+// HELPER FUNCTIONS
+// ─────────────────────────────────────────────────────
 
 export function getRiskColor(risk: RiskLevel): string {
   switch (risk) {
@@ -278,7 +447,9 @@ export function getRiskBadgeClass(risk: RiskLevel): string {
 
 export function getStudentTrendData(studentId: string) {
   const studentScores = scores.filter(s => s.studentId === studentId);
-  return assessments.map(a => {
+  // Sort by assessment date for proper chronological trend
+  const sortedAssessments = [...assessments].sort((a, b) => a.date.localeCompare(b.date));
+  return sortedAssessments.map(a => {
     const sc = studentScores.find(s => s.assessmentId === a.id);
     return {
       name: a.title.length > 12 ? a.title.substring(0, 12) + "…" : a.title,
@@ -292,7 +463,8 @@ export function getStudentTrendData(studentId: string) {
 
 export function getStudentRecentScores(studentId: string) {
   const studentScores = scores.filter(s => s.studentId === studentId);
-  return assessments.map(a => {
+  const sortedAssessments = [...assessments].sort((a, b) => b.date.localeCompare(a.date));
+  return sortedAssessments.map(a => {
     const sc = studentScores.find(s => s.assessmentId === a.id);
     if (!sc) return null;
     return {
@@ -346,12 +518,13 @@ export function getRiskDistribution() {
 }
 
 export function getClassTrendData() {
-  return assessments.map(a => {
+  const sortedAssessments = [...assessments].sort((a, b) => a.date.localeCompare(b.date));
+  return sortedAssessments.map(a => {
     const assScores = scores.filter(s => s.assessmentId === a.id);
     const avg = assScores.reduce((sum, s) => sum + (s.score / a.maxScore) * 100, 0) / assScores.length;
     return {
       name: `${a.title}`,
-      fullName: `${a.title} — ${a.subject}`,
+      fullName: `${a.title} — ${a.subject}: ${a.topic}`,
       subject: a.subject,
       average: Math.round(avg),
       date: a.date,
@@ -383,15 +556,18 @@ export function getAISummary(student: Student): string {
     return `${first} is struggling significantly this term. Scores are very low in ${weakest}, and there has been no strong recovery yet. Urgent support is needed — please speak with the class teacher and consider extra tutoring as soon as possible.`;
   }
   if (student.riskLevel === "At Risk") {
+    if (student.trend === "declining") {
+      return `${first}'s performance has been declining steadily this term. Early scores were much stronger, but recent results in ${weakest} show a clear downward trend. Without intervention, ${first} is at risk of failing the end-of-term exam. We recommend immediate remedial support and a parent-teacher check-in.`;
+    }
     return `${first} is showing a decline this term, particularly in ${weakest}. Scores have been dropping across recent assessments. We recommend focused revision on weak topics and a check-in with the class teacher about remedial options.`;
   }
   if (student.riskLevel === "Monitor") {
-    return `${first} is performing at an average level. There's room to improve in ${weakest}. Regular revision and focused practice on these areas will help strengthen performance before the end-of-term exam.`;
+    return `${first} is performing at an average level but inconsistently. Some topics like ${weakest} need more attention. Regular revision and focused practice will help strengthen performance before the end-of-term exam.`;
   }
   if (student.trend === "improving") {
-    return `${first} is making real progress this term — scores are trending upward. ${weakest ? `There's still room to grow in ${weakest}, but the overall direction is positive.` : "Keep it up."} The effort is paying off.`;
+    return `${first} is making real progress this term — scores are trending upward across subjects. ${weakest ? `There's still room to grow in ${weakest}, but the overall direction is very positive.` : "Keep it up."} The effort and any support provided are clearly paying off.`;
   }
-  return `${first} is performing well and staying consistent. ${weakest ? `${weakest} could use a bit more attention, but overall performance is strong.` : "No weak areas detected."} Great work this term.`;
+  return `${first} is performing well and staying consistent across subjects. ${weakest ? `${weakest} could use a bit more attention, but overall performance is strong.` : "No weak areas detected."} Great work this term — keep it up.`;
 }
 
 export function getSupportTips(student: Student): string[] {
@@ -402,7 +578,7 @@ export function getSupportTips(student: Student): string[] {
       `Arrange a meeting with ${first}'s class teacher this week`,
       "Set up at least 1 hour of supervised daily study at home",
       "Focus revision on the weakest topics shown above",
-      "Consider hiring a tutor, especially for Mathematics",
+      "Consider hiring a private tutor, especially for Mathematics",
       "Be encouraging — avoid punishment for poor scores",
     ];
   }
@@ -412,6 +588,7 @@ export function getSupportTips(student: Student): string[] {
       "Confirm that remedial class attendance is regular",
       "Ask the class teacher how participation has been in class",
       "Use textbook exercises to practise the topics flagged above",
+      `Check ${first}'s homework completion each night`,
     ];
   }
   if (student.riskLevel === "Monitor") {
