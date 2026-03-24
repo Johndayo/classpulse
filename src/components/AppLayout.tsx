@@ -1,5 +1,4 @@
 import { ReactNode } from "react";
-import { useNavigate } from "react-router-dom";
 import {
   Sidebar,
   SidebarContent,
@@ -15,7 +14,7 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { NavLink } from "@/components/NavLink";
-import { useLocation, useNavigate as useNavSidebar } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import {
   LayoutDashboard,
   Users,
@@ -25,6 +24,7 @@ import {
   FileText,
   GraduationCap,
   PanelLeftClose,
+  LogOut,
 } from "lucide-react";
 import logo from "@/assets/classpulse-logo.png";
 import { schoolInfo } from "@/data/mockData";
