@@ -55,7 +55,7 @@ function AppSidebar() {
         <SidebarHeader className="p-4 flex flex-row items-center justify-between">
           <div className="flex items-center gap-3">
             {!collapsed && (
-              <img src={logo} alt="ClassPulse" className="h-16 object-contain" />
+              <img src={logo} alt="ClassPulse" <img src={logo} alt="ClassPulse" className="h-10 object-contain" /> />
             )}
             {collapsed && (
               <div className="w-8 h-8 rounded-md bg-sidebar-primary/20 flex items-center justify-center">
