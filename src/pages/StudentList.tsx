@@ -25,14 +25,16 @@ export default function StudentList() {
     <AppLayout>
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-bold text-foreground">Student List — {schoolInfo.className}</h1>
-          <p className="text-sm text-muted-foreground mt-0.5">{schoolInfo.session} · {schoolInfo.term} · {filtered.length} students</p>
+          <h1 className="text-2xl font-bold text-foreground">{schoolInfo.className} Students</h1>
+          <p className="text-sm text-muted-foreground mt-0.5">
+            {schoolInfo.session} · {schoolInfo.term} · {filtered.length} of {students.length} shown
+          </p>
         </div>
 
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-            <Input placeholder="Search students..." value={search} onChange={e => setSearch(e.target.value)} className="pl-9" />
+            <Input placeholder="Search by name..." value={search} onChange={e => setSearch(e.target.value)} className="pl-9" />
           </div>
           <div className="flex gap-2 flex-wrap">
             {riskOptions.map(opt => (
@@ -55,9 +57,9 @@ export default function StudentList() {
               <tr className="bg-muted/40">
                 <th className="text-left p-3 font-medium text-muted-foreground">Name</th>
                 <th className="text-left p-3 font-medium text-muted-foreground">Adm. No.</th>
-                <th className="text-center p-3 font-medium text-muted-foreground">Pulse</th>
+                <th className="text-center p-3 font-medium text-muted-foreground">Pulse Score</th>
                 <th className="text-center p-3 font-medium text-muted-foreground">Average</th>
-                <th className="text-center p-3 font-medium text-muted-foreground">Risk Level</th>
+                <th className="text-center p-3 font-medium text-muted-foreground">Status</th>
                 <th className="text-center p-3 font-medium text-muted-foreground">Trend</th>
               </tr>
             </thead>
@@ -75,7 +77,10 @@ export default function StudentList() {
             </tbody>
           </table>
           {filtered.length === 0 && (
-            <div className="p-8 text-center text-muted-foreground">No students found.</div>
+            <div className="text-center py-10">
+              <p className="text-sm text-muted-foreground">No students match your search or filter.</p>
+              <p className="text-xs text-muted-foreground mt-1">Try adjusting the filter or clearing the search.</p>
+            </div>
           )}
         </div>
       </div>

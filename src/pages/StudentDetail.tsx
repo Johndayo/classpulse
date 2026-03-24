@@ -17,7 +17,7 @@ import {
   LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid, ResponsiveContainer,
   BarChart, Bar, Cell,
 } from "recharts";
-import { ArrowLeft, MessageSquare, Lightbulb, BookOpen, ClipboardList } from "lucide-react";
+import { ArrowLeft, MessageSquare, Lightbulb, BookOpen, ClipboardList, CheckCircle2, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function StudentDetail() {
@@ -25,8 +25,19 @@ export default function StudentDetail() {
   const navigate = useNavigate();
   const student = students.find(s => s.id === id);
 
-  if (!student) return <AppLayout><p className="text-muted-foreground p-8">Student not found.</p></AppLayout>;
+  if (!student) {
+    return (
+      <AppLayout>
+        <div className="flex flex-col items-center justify-center py-20 text-center">
+          <p className="text-lg font-semibold text-foreground mb-2">Student Not Found</p>
+          <p className="text-sm text-muted-foreground mb-4">This student record doesn't exist or may have been removed.</p>
+          <Button variant="outline" onClick={() => navigate("/teacher/students")}>Back to Students</Button>
+        </div>
+      </AppLayout>
+    );
+  }
 
+  const firstName = student.name.split(" ")[0];
   const trendData = getStudentTrendData(student.id);
   const weakTopics = getWeakTopics(student.id);
   const recentScores = getStudentRecentScores(student.id);
@@ -39,7 +50,7 @@ export default function StudentDetail() {
           <ArrowLeft className="w-4 h-4" /> Back
         </button>
 
-        {/* Student Header — prominent Pulse Score */}
+        {/* Student Header */}
         <div className="bg-card border rounded-xl p-6">
           <div className="flex flex-col md:flex-row md:items-center gap-6">
             <PulseScore score={student.pulseScore} size="xl" showLabel />
@@ -62,7 +73,7 @@ export default function StudentDetail() {
         <div className="bg-primary/5 border border-primary/15 rounded-xl p-5">
           <h3 className="font-semibold text-foreground mb-2 flex items-center gap-2">
             <Lightbulb className="w-4 h-4 text-primary" />
-            AI Insight
+            Quick Summary
           </h3>
           <p className="text-sm text-foreground/80 leading-relaxed">{getAISummary(student)}</p>
         </div>
@@ -70,9 +81,10 @@ export default function StudentDetail() {
         {/* Charts */}
         <div className="grid lg:grid-cols-2 gap-6">
           <div className="bg-card border rounded-xl p-5">
-            <h3 className="font-semibold text-foreground mb-4 flex items-center gap-2">
-              <BookOpen className="w-4 h-4 text-primary" /> Performance Trend
+            <h3 className="font-semibold text-foreground mb-1 flex items-center gap-2">
+              <BookOpen className="w-4 h-4 text-primary" /> Score Trend
             </h3>
+            <p className="text-xs text-muted-foreground mb-4">How {firstName}'s scores have moved across assessments</p>
             <div className="h-56">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={trendData}>
@@ -90,7 +102,8 @@ export default function StudentDetail() {
           </div>
 
           <div className="bg-card border rounded-xl p-5">
-            <h3 className="font-semibold text-foreground mb-4">Topic Performance</h3>
+            <h3 className="font-semibold text-foreground mb-1">Topic Mastery</h3>
+            <p className="text-xs text-muted-foreground mb-4">Performance by topic — weakest topics appear first</p>
             <div className="h-56">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={weakTopics} layout="vertical">
@@ -109,12 +122,13 @@ export default function StudentDetail() {
           </div>
         </div>
 
-        {/* Recent Assessment Scores */}
+        {/* Recent Scores */}
         <div className="bg-card border rounded-xl">
           <div className="p-5 border-b">
             <h3 className="font-semibold text-foreground flex items-center gap-2">
-              <ClipboardList className="w-4 h-4 text-primary" /> Recent Continuous Assessment Scores
+              <ClipboardList className="w-4 h-4 text-primary" /> Assessment Results
             </h3>
+            <p className="text-xs text-muted-foreground mt-0.5">All Continuous Assessment scores recorded this term</p>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
@@ -146,9 +160,10 @@ export default function StudentDetail() {
           </div>
         </div>
 
-        {/* Support Tips */}
+        {/* Next Steps */}
         <div className="bg-card border rounded-xl p-5">
           <h3 className="font-semibold text-foreground mb-3">Recommended Next Steps</h3>
+          <p className="text-xs text-muted-foreground mb-3">Based on {firstName}'s current performance and risk level</p>
           <ul className="space-y-2.5">
             {getSupportTips(student).map((tip, i) => (
               <li key={i} className="flex items-start gap-3 text-sm text-muted-foreground">
@@ -162,13 +177,19 @@ export default function StudentDetail() {
         {/* Intervention History */}
         <div className="bg-card border rounded-xl p-5">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="font-semibold text-foreground">Intervention History</h3>
+            <div>
+              <h3 className="font-semibold text-foreground">Intervention History</h3>
+              <p className="text-xs text-muted-foreground mt-0.5">Support actions taken for this student</p>
+            </div>
             <Button variant="outline" size="sm" onClick={() => navigate("/teacher/interventions")} className="gap-1.5">
               <MessageSquare className="w-3.5 h-3.5" /> Log New
             </Button>
           </div>
           {studentInterventions.length === 0 ? (
-            <p className="text-sm text-muted-foreground">No interventions logged yet. Consider logging a support action.</p>
+            <div className="text-center py-6 border rounded-lg bg-muted/20">
+              <p className="text-sm text-muted-foreground">No interventions have been logged for {firstName} yet.</p>
+              <p className="text-xs text-muted-foreground mt-1">Use the button above to record a support action.</p>
+            </div>
           ) : (
             <div className="space-y-3">
               {studentInterventions.map(intv => (
@@ -176,17 +197,20 @@ export default function StudentDetail() {
                   <div className="flex flex-wrap items-center gap-2 mb-2">
                     <span className="text-xs font-semibold bg-primary/10 text-primary px-2 py-0.5 rounded">{intv.type}</span>
                     <span className="text-xs text-muted-foreground">{intv.date}</span>
-                    {intv.followUpDate && (
-                      <span className="text-xs text-muted-foreground">· Follow-up: {intv.followUpDate}</span>
+                    {intv.followUpDate && !intv.outcome && (
+                      <span className="flex items-center gap-1 text-xs text-muted-foreground">
+                        <Clock className="w-3 h-3" /> Follow-up: {intv.followUpDate}
+                      </span>
                     )}
                   </div>
                   <p className="text-sm text-foreground">{intv.note}</p>
                   {intv.outcome && (
-                    <p className="text-sm text-primary mt-2 bg-primary/5 rounded px-3 py-1.5">
-                      <span className="font-medium">Outcome:</span> {intv.outcome}
-                    </p>
+                    <div className="flex items-start gap-2 mt-2 bg-pulse-green/5 rounded px-3 py-2">
+                      <CheckCircle2 className="w-4 h-4 text-pulse-green shrink-0 mt-0.5" />
+                      <p className="text-sm text-foreground/80"><span className="font-medium">Result:</span> {intv.outcome}</p>
+                    </div>
                   )}
-                  <p className="text-xs text-muted-foreground mt-2">— {intv.teacher}</p>
+                  <p className="text-xs text-muted-foreground mt-2">Logged by {intv.teacher}</p>
                 </div>
               ))}
             </div>

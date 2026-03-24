@@ -34,10 +34,10 @@ export default function AddAssessment() {
 
   const handleSave = () => {
     if (!title.trim()) {
-      toast.error("Please enter an assessment title.");
+      toast.error("Please give this assessment a title.");
       return;
     }
-    toast.success("Assessment saved successfully!", { description: `${title} — ${subject}: ${topic}` });
+    toast.success("Assessment recorded", { description: `${title} — ${subject}: ${topic}` });
     navigate("/teacher/analytics");
   };
 
@@ -45,18 +45,22 @@ export default function AddAssessment() {
     <AppLayout>
       <div className="space-y-6 max-w-4xl">
         <div>
-          <h1 className="text-2xl font-bold text-foreground">Add Continuous Assessment</h1>
-          <p className="text-sm text-muted-foreground mt-0.5">{schoolInfo.className} · {schoolInfo.term} · {schoolInfo.session}</p>
+          <h1 className="text-2xl font-bold text-foreground">Record Assessment</h1>
+          <p className="text-sm text-muted-foreground mt-0.5">
+            Enter a new Continuous Assessment for {schoolInfo.className} · {schoolInfo.term}
+          </p>
         </div>
 
-        <div className="bg-card border rounded-xl p-6 space-y-4">
+        {/* Assessment details */}
+        <div className="bg-card border rounded-xl p-6">
+          <h3 className="font-semibold text-foreground mb-4">Assessment Details</h3>
           <div className="grid sm:grid-cols-2 gap-4">
             <div>
-              <Label>Assessment Title</Label>
-              <Input value={title} onChange={e => setTitle(e.target.value)} placeholder="e.g. Quiz 3, Class Test 2" />
+              <Label>Title</Label>
+              <Input value={title} onChange={e => setTitle(e.target.value)} placeholder="e.g. Quiz 3, Class Test 2, Mid-Term" />
             </div>
             <div>
-              <Label>Date</Label>
+              <Label>Date Given</Label>
               <Input type="date" value={date} onChange={e => setDate(e.target.value)} />
             </div>
             <div>
@@ -67,7 +71,7 @@ export default function AddAssessment() {
               </select>
             </div>
             <div>
-              <Label>Topic</Label>
+              <Label>Topic Covered</Label>
               <select value={topic} onChange={e => setTopic(e.target.value)}
                 className="w-full h-10 px-3 rounded-md border border-input bg-background text-sm">
                 {(topicsBySubject[subject] || []).map(t => <option key={t} value={t}>{t}</option>)}
@@ -84,13 +88,15 @@ export default function AddAssessment() {
           </div>
         </div>
 
+        {/* Score entry */}
         <div className="bg-card border rounded-xl p-6">
-          <h3 className="font-semibold text-foreground mb-4">Enter Student Scores</h3>
+          <h3 className="font-semibold text-foreground mb-1">Student Scores</h3>
+          <p className="text-xs text-muted-foreground mb-4">Enter each student's score out of {maxScore}</p>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="bg-muted/40">
-                  <th className="text-left p-3 font-medium text-muted-foreground">Student Name</th>
+                  <th className="text-left p-3 font-medium text-muted-foreground">Student</th>
                   <th className="text-left p-3 font-medium text-muted-foreground">Adm. No.</th>
                   <th className="text-center p-3 font-medium text-muted-foreground">Score (/{maxScore})</th>
                 </tr>

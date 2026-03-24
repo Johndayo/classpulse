@@ -11,7 +11,6 @@ import {
   getRiskDistribution,
   getClassTrendData,
   getClassWeakTopics,
-  getRiskColor,
 } from "@/data/mockData";
 import { Users, AlertTriangle, TrendingUp, Target, ArrowRight, ClipboardPlus } from "lucide-react";
 import {
@@ -38,41 +37,41 @@ export default function TeacherDashboard() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-bold text-foreground">{schoolInfo.className} — Class Dashboard</h1>
+            <h1 className="text-2xl font-bold text-foreground">{schoolInfo.className} Overview</h1>
             <p className="text-muted-foreground text-sm mt-0.5">
-              {schoolInfo.name} · {schoolInfo.session} · {schoolInfo.term}
+              {schoolInfo.session} · {schoolInfo.term}
             </p>
-            <p className="text-muted-foreground text-xs mt-0.5">Class Teacher: {schoolInfo.classTeacher}</p>
           </div>
           <Button onClick={() => navigate("/teacher/add-assessment")} size="sm" className="gap-1.5 self-start sm:self-auto">
-            <ClipboardPlus className="w-4 h-4" /> Add Assessment
+            <ClipboardPlus className="w-4 h-4" /> Record Assessment
           </Button>
         </div>
 
-        {/* Key stats row */}
+        {/* Key stats */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <StatCard title="Class Average" value={`${classAvg}%`} icon={<Target className="w-5 h-5" />} />
-          <StatCard title="Total Students" value={students.length} icon={<Users className="w-5 h-5" />} />
+          <StatCard title="Students" value={students.length} icon={<Users className="w-5 h-5" />} />
           <StatCard
-            title="Need Attention"
+            title="Flagged"
             value={urgentStudents.length}
             icon={<AlertTriangle className="w-5 h-5" />}
-            subtitle={`${Math.round((urgentStudents.length / students.length) * 100)}% of class`}
+            subtitle={`${Math.round((urgentStudents.length / students.length) * 100)}% of class need support`}
             highlight
           />
-          <StatCard title="Improving" value={improvingCount} icon={<TrendingUp className="w-5 h-5" />} />
+          <StatCard title="Improving" value={improvingCount} icon={<TrendingUp className="w-5 h-5" />} subtitle="Positive trend this term" />
         </div>
 
-        {/* URGENT: Students needing attention — above the fold */}
+        {/* Urgent: Flagged students */}
         {urgentStudents.length > 0 && (
           <div className="bg-pulse-red/5 border border-pulse-red/20 rounded-xl p-5">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
                 <AlertTriangle className="w-4 h-4 text-pulse-red" />
-                <h3 className="font-semibold text-foreground">Students Needing Urgent Attention</h3>
+                <h3 className="font-semibold text-foreground">Flagged Students</h3>
+                <span className="text-xs text-muted-foreground">— act on these first</span>
               </div>
               <button onClick={() => navigate("/teacher/students")} className="text-xs text-primary hover:underline font-medium">
-                View all students →
+                See all →
               </button>
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -97,10 +96,11 @@ export default function TeacherDashboard() {
           </div>
         )}
 
-        {/* Charts: Risk + Trend side by side */}
+        {/* Charts */}
         <div className="grid lg:grid-cols-2 gap-6">
           <div className="bg-card border rounded-xl p-5">
-            <h3 className="font-semibold text-foreground mb-4">Risk Distribution</h3>
+            <h3 className="font-semibold text-foreground mb-1">Risk Breakdown</h3>
+            <p className="text-xs text-muted-foreground mb-4">How students are distributed across risk levels</p>
             <div className="h-56">
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
@@ -119,7 +119,8 @@ export default function TeacherDashboard() {
           </div>
 
           <div className="bg-card border rounded-xl p-5">
-            <h3 className="font-semibold text-foreground mb-4">Class Average Trend</h3>
+            <h3 className="font-semibold text-foreground mb-1">Class Performance Over Time</h3>
+            <p className="text-xs text-muted-foreground mb-4">Average score per assessment this term</p>
             <div className="h-56">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={trendData}>
@@ -136,7 +137,8 @@ export default function TeacherDashboard() {
 
         {/* Weakest Topics */}
         <div className="bg-card border rounded-xl p-5">
-          <h3 className="font-semibold text-foreground mb-4">Weakest Topics Across Class</h3>
+          <h3 className="font-semibold text-foreground mb-1">Topics Where Students Struggle Most</h3>
+          <p className="text-xs text-muted-foreground mb-4">Class-wide average scores by topic — lowest first</p>
           <div className="h-56">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={weakTopics.slice(0, 6)} layout="vertical">
@@ -154,10 +156,13 @@ export default function TeacherDashboard() {
           </div>
         </div>
 
-        {/* Full student table */}
+        {/* Student table */}
         <div className="bg-card border rounded-xl">
           <div className="p-5 border-b flex items-center justify-between">
-            <h3 className="font-semibold text-foreground">All Students</h3>
+            <div>
+              <h3 className="font-semibold text-foreground">Class Register</h3>
+              <p className="text-xs text-muted-foreground mt-0.5">Click any student to view their full profile</p>
+            </div>
             <button onClick={() => navigate("/teacher/students")} className="text-sm text-primary hover:underline font-medium">
               Full list →
             </button>
@@ -167,9 +172,9 @@ export default function TeacherDashboard() {
               <thead>
                 <tr className="bg-muted/40">
                   <th className="text-left p-3 font-medium text-muted-foreground">Student</th>
-                  <th className="text-center p-3 font-medium text-muted-foreground">Pulse</th>
+                  <th className="text-center p-3 font-medium text-muted-foreground">Pulse Score</th>
                   <th className="text-center p-3 font-medium text-muted-foreground">Average</th>
-                  <th className="text-center p-3 font-medium text-muted-foreground">Risk Level</th>
+                  <th className="text-center p-3 font-medium text-muted-foreground">Status</th>
                   <th className="text-center p-3 font-medium text-muted-foreground">Trend</th>
                 </tr>
               </thead>

@@ -27,15 +27,15 @@ import logo from "@/assets/classpulse-logo.png";
 import { schoolInfo } from "@/data/mockData";
 
 const teacherNav = [
-  { title: "Class Dashboard", url: "/teacher/dashboard", icon: LayoutDashboard },
-  { title: "Student List", url: "/teacher/students", icon: Users },
-  { title: "Add Assessment", url: "/teacher/add-assessment", icon: ClipboardPlus },
+  { title: "Overview", url: "/teacher/dashboard", icon: LayoutDashboard },
+  { title: "Students", url: "/teacher/students", icon: Users },
+  { title: "New Assessment", url: "/teacher/add-assessment", icon: ClipboardPlus },
   { title: "Analytics", url: "/teacher/analytics", icon: BarChart3 },
   { title: "Interventions", url: "/teacher/interventions", icon: FileText },
 ];
 
 const parentNav = [
-  { title: "My Child's Dashboard", url: "/parent/dashboard", icon: GraduationCap },
+  { title: "My Child", url: "/parent/dashboard", icon: GraduationCap },
 ];
 
 function AppSidebar() {
@@ -62,18 +62,21 @@ function AppSidebar() {
 
         {!collapsed && (
           <div className="px-4 pb-4 border-b border-sidebar-border mb-2">
-            <p className="text-xs text-sidebar-foreground/60">{schoolInfo.name}</p>
-            <p className="text-xs text-sidebar-primary font-medium mt-0.5">
+            <p className="text-[11px] font-medium text-sidebar-foreground/50 uppercase tracking-wider">School</p>
+            <p className="text-xs text-sidebar-foreground/90 mt-0.5">{schoolInfo.name}</p>
+            <p className="text-xs text-sidebar-primary font-semibold mt-1.5">
               {schoolInfo.session}
             </p>
-            <p className="text-xs text-sidebar-foreground/80 mt-0.5">
+            <p className="text-xs text-sidebar-foreground/70 mt-0.5">
               {schoolInfo.term} · {schoolInfo.className}
             </p>
           </div>
         )}
 
         <SidebarGroup>
-          <SidebarGroupLabel>{isTeacher ? "Teacher Menu" : "Parent Menu"}</SidebarGroupLabel>
+          <SidebarGroupLabel className="text-[10px] uppercase tracking-widest">
+            {isTeacher ? "Navigation" : "Menu"}
+          </SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {navItems.map((item) => (
@@ -108,11 +111,14 @@ export default function AppLayout({ children }: { children: ReactNode }) {
           <header className="h-14 flex items-center border-b bg-card px-4 gap-4 shrink-0">
             <SidebarTrigger />
             <div className="flex-1" />
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
                 <User className="w-4 h-4 text-primary" />
               </div>
-              <span className="text-sm font-medium text-foreground hidden sm:block">{schoolInfo.classTeacher}</span>
+              <div className="hidden sm:block">
+                <p className="text-sm font-medium text-foreground leading-tight">{schoolInfo.classTeacher}</p>
+                <p className="text-[11px] text-muted-foreground leading-tight">Class Teacher</p>
+              </div>
             </div>
           </header>
           <main className="flex-1 overflow-auto p-4 md:p-6 lg:p-8">{children}</main>
