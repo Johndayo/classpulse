@@ -51,16 +51,23 @@ function AppSidebar() {
   return (
     <Sidebar collapsible="icon">
       <SidebarContent>
-        <div className="p-4 flex items-center gap-3">
+        <SidebarHeader className="p-4 flex flex-row items-center justify-between">
+          <div className="flex items-center gap-3">
+            {!collapsed && (
+              <img src={logo} alt="ClassPulse" className="h-20 object-contain" />
+            )}
+            {collapsed && (
+              <div className="w-8 h-8 rounded-md bg-sidebar-primary/20 flex items-center justify-center">
+                <GraduationCap className="w-5 h-5 text-sidebar-primary" />
+              </div>
+            )}
+          </div>
           {!collapsed && (
-            <img src={logo} alt="ClassPulse" className="h-20 object-contain" />
+            <SidebarTrigger className="text-sidebar-foreground/60 hover:text-sidebar-foreground hover:bg-sidebar-accent/50 rounded-md p-1.5">
+              <PanelLeftClose className="w-5 h-5" />
+            </SidebarTrigger>
           )}
-          {collapsed && (
-            <div className="w-8 h-8 rounded-md bg-sidebar-primary/20 flex items-center justify-center">
-              <GraduationCap className="w-5 h-5 text-sidebar-primary" />
-            </div>
-          )}
-        </div>
+        </SidebarHeader>
 
         {!collapsed && (
           <div className="px-4 pb-4 border-b border-sidebar-border mb-2">
