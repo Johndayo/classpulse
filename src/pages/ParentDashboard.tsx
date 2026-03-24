@@ -23,18 +23,24 @@ export default function ParentDashboard() {
   const [selectedStudent] = useState(students.find(s => s.id === "s1")!);
   const trendData = getStudentTrendData(selectedStudent.id);
   const weakTopics = getWeakTopics(selectedStudent.id);
+  const notifications = getParentNotifications(selectedStudent.id);
   const firstName = selectedStudent.name.split(" ")[0];
 
   return (
     <AppLayout>
       <div className="space-y-6 max-w-4xl mx-auto">
-        {/* Greeting */}
-        <div>
-          <h1 className="text-2xl font-bold text-foreground">
-            Welcome, {selectedStudent.parentName.replace(/^(Mr\.|Mrs\.|Dr\.|Pastor|Chief)\s*/i, "").split(" ")[0]}! 👋
-          </h1>
-          <p className="text-muted-foreground text-sm mt-1">
-            Here's a summary of how {firstName} is doing this term.
+        {/* Greeting with notification bell */}
+        <div className="flex items-start justify-between">
+          <div>
+            <h1 className="text-2xl font-bold text-foreground">
+              Welcome, {selectedStudent.parentName.replace(/^(Mr\.|Mrs\.|Dr\.|Pastor|Chief)\s*/i, "").split(" ")[0]}! 👋
+            </h1>
+            <p className="text-muted-foreground text-sm mt-1">
+              Here's a summary of how {firstName} is doing this term.
+            </p>
+          </div>
+          <NotificationBell notifications={notifications} />
+        </div>
           </p>
         </div>
 
