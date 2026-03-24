@@ -41,8 +41,6 @@ export default function ParentDashboard() {
           </div>
           <NotificationBell notifications={notifications} />
         </div>
-          </p>
-        </div>
 
         {/* Child card */}
         <div className="bg-card border rounded-xl p-6 shadow-sm">
