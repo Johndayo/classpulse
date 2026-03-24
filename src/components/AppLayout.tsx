@@ -113,6 +113,8 @@ function AppSidebar() {
 }
 
 export default function AppLayout({ children }: { children: ReactNode }) {
+  const navigate = useNavigate();
+
   return (
     <SidebarProvider>
       <div className="min-h-screen flex w-full">
@@ -121,14 +123,24 @@ export default function AppLayout({ children }: { children: ReactNode }) {
           <header className="h-14 flex items-center border-b bg-card px-4 gap-4 shrink-0">
             <SidebarTrigger />
             <div className="flex-1" />
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
-                <User className="w-4 h-4 text-primary" />
+            <div className="flex items-center gap-4">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+                  <User className="w-4 h-4 text-primary" />
+                </div>
+                <div className="hidden sm:block">
+                  <p className="text-sm font-medium text-foreground leading-tight">{schoolInfo.classTeacher}</p>
+                  <p className="text-[11px] text-muted-foreground leading-tight">Class Teacher</p>
+                </div>
               </div>
-              <div className="hidden sm:block">
-                <p className="text-sm font-medium text-foreground leading-tight">{schoolInfo.classTeacher}</p>
-                <p className="text-[11px] text-muted-foreground leading-tight">Class Teacher</p>
-              </div>
+              <button
+                onClick={() => navigate("/")}
+                className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
+                title="Sign out"
+              >
+                <LogOut className="w-4 h-4" />
+                <span className="hidden sm:inline">Sign out</span>
+              </button>
             </div>
           </header>
           <main className="flex-1 overflow-auto p-4 md:p-6 lg:p-8">{children}</main>
