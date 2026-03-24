@@ -8,15 +8,15 @@ interface PulseScoreProps {
 
 function getScoreColor(score: number) {
   if (score >= 75) return { text: "text-pulse-green", border: "border-pulse-green", bg: "bg-pulse-green/10" };
-  if (score >= 60) return { text: "text-pulse-yellow", border: "border-pulse-yellow", bg: "bg-pulse-yellow/10" };
-  if (score >= 45) return { text: "text-pulse-orange", border: "border-pulse-orange", bg: "bg-pulse-orange/10" };
+  if (score >= 55) return { text: "text-pulse-yellow", border: "border-pulse-yellow", bg: "bg-pulse-yellow/10" };
+  if (score >= 35) return { text: "text-pulse-orange", border: "border-pulse-orange", bg: "bg-pulse-orange/10" };
   return { text: "text-pulse-red", border: "border-pulse-red", bg: "bg-pulse-red/10" };
 }
 
 function getScoreLabel(score: number) {
-  if (score >= 75) return "Strong";
-  if (score >= 60) return "Fair";
-  if (score >= 45) return "Weak";
+  if (score >= 75) return "On Track";
+  if (score >= 55) return "Monitor";
+  if (score >= 35) return "At Risk";
   return "Critical";
 }
 
