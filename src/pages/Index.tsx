@@ -1,16 +1,24 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { useNavigate } from "react-router-dom";
+import logo from "@/assets/classpulse-logo.png";
 
-// IMPORTANT: Fully REPLACE this with your own code
-const PlaceholderIndex = () => {
-  // PLACEHOLDER: Replace this entire return statement with the user's app.
-  // The inline background color is intentionally not part of the design system.
+const Index = () => {
+  const navigate = useNavigate();
   return (
-    <div className="flex min-h-screen items-center justify-center" style={{ backgroundColor: '#fcfbf8' }}>
-      <img data-lovable-blank-page-placeholder="REMOVE_THIS" src="/placeholder.svg" alt="Your app will live here!" />
+    <div className="min-h-screen flex items-center justify-center bg-background">
+      <div className="text-center">
+        <img src={logo} alt="ClassPulse" className="h-12 mx-auto mb-4" />
+        <p className="text-muted-foreground mb-6">Track learning. Act early.</p>
+        <div className="flex gap-4 justify-center">
+          <button onClick={() => navigate("/")} className="px-4 py-2 bg-primary text-primary-foreground rounded-lg text-sm font-medium hover:opacity-90">
+            Teacher Login
+          </button>
+          <button onClick={() => navigate("/parent/login")} className="px-4 py-2 border border-border text-foreground rounded-lg text-sm font-medium hover:bg-muted">
+            Parent Login
+          </button>
+        </div>
+      </div>
     </div>
   );
 };
-
-const Index = PlaceholderIndex;
 
 export default Index;
