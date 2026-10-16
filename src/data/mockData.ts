@@ -47,6 +47,13 @@ export interface TopicPerformance {
   maxScore: number;
 }
 
+export interface TermComparison {
+  session: string;
+  term: string;
+  average: number;
+  isCurrent: boolean;
+}
+
 export const schoolInfo = {
   name: "Bright Future College, Calabar",
   session: "2025/2026 Academic Session",
@@ -54,6 +61,28 @@ export const schoolInfo = {
   className: "SS2 Science",
   classTeacher: "Mrs. Ekanem",
 };
+
+// Joshua's historical term averages anchor the parent demo in a believable year-over-year story.
+const termComparisonsByStudent: Record<string, TermComparison[]> = {
+  s1: [
+    { session: "2024/2025", term: "1st Term", average: 63, isCurrent: false },
+    { session: "2024/2025", term: "2nd Term", average: 58, isCurrent: false },
+    { session: "2024/2025", term: "3rd Term", average: 55, isCurrent: false },
+    { session: "2025/2026", term: "1st Term", average: 44, isCurrent: true },
+  ],
+};
+
+export function getStudentTermComparison(studentId: string): TermComparison[] {
+  return termComparisonsByStudent[studentId] ?? [];
+}
+
+export function getLatestTermChange(comparisons: TermComparison[]): number | null {
+  if (comparisons.length < 2) return null;
+  const current = comparisons[comparisons.length - 1];
+  const previous = comparisons[comparisons.length - 2];
+  if (!current || !previous) return null;
+  return current.average - previous.average;
+}
 
 // ─────────────────────────────────────────────────────
 // 12 STUDENTS — each with a distinct, demo-ready story
