@@ -11,19 +11,27 @@ import {
   getAISummary,
   getSupportTips,
   getParentNotifications,
+  getStudentTermComparison,
+  getLatestTermChange,
   schoolInfo,
 } from "@/data/mockData";
 import {
   LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid, ResponsiveContainer,
   BarChart, Bar, Cell,
 } from "recharts";
-import { Heart, BookOpen, Lightbulb } from "lucide-react";
+import { Heart, BookOpen, Lightbulb, CalendarRange } from "lucide-react";
 
 export default function ParentDashboard() {
   const [selectedStudent] = useState(students.find(s => s.id === "s1")!);
   const trendData = getStudentTrendData(selectedStudent.id);
   const weakTopics = getWeakTopics(selectedStudent.id);
   const notifications = getParentNotifications(selectedStudent.id);
+  const termComparisons = getStudentTermComparison(selectedStudent.id);
+  const latestTermChange = getLatestTermChange(termComparisons);
+  const comparisonChartData = termComparisons.map((term) => ({
+    ...term,
+    periodLabel: `${term.term.replace(" Term", "")} · ${term.session.replace(/^20/, "").replace("/20", "/")}`,
+  }));
   const firstName = selectedStudent.name.split(" ")[0];
 
   return (
@@ -92,6 +100,57 @@ export default function ParentDashboard() {
               </LineChart>
             </ResponsiveContainer>
           </div>
+        </div>
+
+        {/* Term comparison */}
+        <div className="bg-card border rounded-xl p-5">
+          <div className="flex flex-wrap items-start justify-between gap-3 mb-1">
+            <h3 className="font-semibold text-foreground flex items-center gap-2">
+              <CalendarRange className="w-4 h-4 text-primary" />
+              Results Across Terms
+            </h3>
+            {latestTermChange !== null && (
+              <span className={`text-sm font-semibold ${latestTermChange < 0 ? "text-pulse-red" : latestTermChange > 0 ? "text-pulse-green" : "text-muted-foreground"}`}>
+                {latestTermChange > 0 ? "+" : ""}{latestTermChange} points since last term
+              </span>
+            )}
+          </div>
+          <p className="text-xs text-muted-foreground mb-4">
+            Term averages show how {firstName}'s learning has changed over time.
+          </p>
+          {termComparisons.length > 0 ? (
+            <>
+              <div className="h-56">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={comparisonChartData} margin={{ top: 8, right: 8, left: -16, bottom: 4 }}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                    <XAxis dataKey="periodLabel" tick={{ fontSize: 11 }} />
+                    <YAxis domain={[0, 100]} tick={{ fontSize: 11 }} />
+                    <Tooltip
+                      labelFormatter={(_, payload) => payload?.[0]?.payload ? `${payload[0].payload.session} · ${payload[0].payload.term}` : ""}
+                      formatter={(value: number) => [`${value}%`, "Term average"]}
+                    />
+                    <Bar dataKey="average" name="Term average" radius={[5, 5, 0, 0]} barSize={36}>
+                      {termComparisons.map((term) => (
+                        <Cell key={`${term.session}-${term.term}`} fill={term.isCurrent ? "hsl(var(--primary))" : "hsl(var(--accent))"} />
+                      ))}
+                    </Bar>
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mt-3 text-xs text-muted-foreground">
+                <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-accent" />Previous terms</span>
+                <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-primary" />Current term</span>
+                <span>Sessions: {[...new Set(termComparisons.map((term) => term.session))].join(" · ")}</span>
+                <span className="text-foreground">Current term: {termComparisons.find((term) => term.isCurrent)?.average ?? "—"}%</span>
+              </div>
+            </>
+          ) : (
+            <div className="py-8 text-center border rounded-md bg-muted/20">
+              <p className="text-sm font-medium text-foreground">Earlier term results are not available yet.</p>
+              <p className="text-xs text-muted-foreground mt-1">This view will fill in as more term records are added.</p>
+            </div>
+          )}
         </div>
 
         {/* Weak topics */}
