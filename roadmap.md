@@ -1,0 +1,2 @@
+- [ ] Add a parent-facing comparison of the child’s results across 1st, 2nd, and 3rd terms, using believable demo data.
+- [ ] Check the logo sizing and fit on teacher login, parent login, and the sidebar; adjust only if needed.
