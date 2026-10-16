@@ -28,6 +28,10 @@ export default function ParentDashboard() {
   const notifications = getParentNotifications(selectedStudent.id);
   const termComparisons = getStudentTermComparison(selectedStudent.id);
   const latestTermChange = getLatestTermChange(termComparisons);
+  const comparisonChartData = termComparisons.map((term) => ({
+    ...term,
+    periodLabel: `${term.term.replace(" Term", "")} · ${term.session.replace(/^20/, "").replace("/20", "/")}`,
+  }));
   const firstName = selectedStudent.name.split(" ")[0];
 
   return (
@@ -118,9 +122,9 @@ export default function ParentDashboard() {
             <>
               <div className="h-56">
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={termComparisons} margin={{ top: 8, right: 8, left: -16, bottom: 4 }}>
+                  <BarChart data={comparisonChartData} margin={{ top: 8, right: 8, left: -16, bottom: 4 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                    <XAxis dataKey="term" tick={{ fontSize: 11 }} />
+                    <XAxis dataKey="periodLabel" tick={{ fontSize: 11 }} />
                     <YAxis domain={[0, 100]} tick={{ fontSize: 11 }} />
                     <Tooltip
                       labelFormatter={(_, payload) => payload?.[0]?.payload ? `${payload[0].payload.session} · ${payload[0].payload.term}` : ""}
@@ -134,10 +138,10 @@ export default function ParentDashboard() {
                   </BarChart>
                 </ResponsiveContainer>
               </div>
-              <div className="flex flex-wrap gap-x-5 gap-y-2 mt-3 text-xs text-muted-foreground">
-                {[...new Set(termComparisons.map((term) => term.session))].map((session) => (
-                  <span key={session} className="font-medium">{session}</span>
-                ))}
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mt-3 text-xs text-muted-foreground">
+                <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-accent" />Previous terms</span>
+                <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-primary" />Current term</span>
+                <span>Sessions: {[...new Set(termComparisons.map((term) => term.session))].join(" · ")}</span>
                 <span className="text-foreground">Current term: {termComparisons.find((term) => term.isCurrent)?.average ?? "—"}%</span>
               </div>
             </>
