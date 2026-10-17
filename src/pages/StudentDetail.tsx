@@ -13,12 +13,24 @@ import {
   getSupportTips,
   schoolInfo,
 } from "@/data/mockData";
-import {
-  LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid, ResponsiveContainer,
-  BarChart, Bar, Cell,
-} from "recharts";
+import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, ReferenceLine } from "recharts";
 import { ArrowLeft, MessageSquare, Lightbulb, BookOpen, ClipboardList, CheckCircle2, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
+
+const statusMessage = {
+  "On Track": "Doing well. Keep encouraging steady effort.",
+  "Monitor": "Mostly fine, but a few scores are slipping. Keep an eye on it.",
+  "At Risk": "Struggling in some topics. Extra support is needed now.",
+  "Critical Support Needed": "Seriously behind. Act this week — talk to the parent and plan support.",
+} as const;
+const trendMessage = {
+  improving: "Scores are going up",
+  stable: "Scores are holding steady",
+  declining: "Scores are going down",
+} as const;
+const scoreLabel = (p: number) => (p < 50 ? "Needs help" : p < 65 ? "Fair" : "Good");
+const scoreColor = (p: number) => (p < 50 ? "text-pulse-red" : p < 65 ? "text-pulse-yellow" : "text-pulse-green");
+const scoreBg = (p: number) => (p < 50 ? "bg-pulse-red" : p < 65 ? "bg-pulse-yellow" : "bg-pulse-green");
 
 export default function StudentDetail() {
   const { id } = useParams<{ id: string }>();
@@ -41,6 +53,7 @@ export default function StudentDetail() {
   const trendData = getStudentTrendData(student.id);
   const weakTopics = getWeakTopics(student.id);
   const recentScores = getStudentRecentScores(student.id);
+  const needsHelp = weakTopics.filter(t => t.avgScore < 50);
   const studentInterventions = interventions.filter(i => i.studentId === student.id);
 
   return (
@@ -56,69 +69,83 @@ export default function StudentDetail() {
             <PulseScore score={student.pulseScore} size="xl" showLabel />
             <div className="flex-1">
               <h1 className="text-2xl font-bold text-foreground">{student.name}</h1>
-              <p className="text-muted-foreground text-sm mt-0.5">{student.admissionNo} · {schoolInfo.className} · {schoolInfo.term}</p>
-              <div className="flex flex-wrap items-center gap-3 mt-3">
-                <RiskBadge risk={student.riskLevel} />
-                <TrendIndicator trend={student.trend} />
-                <span className="text-sm text-muted-foreground">Term Average: <span className="font-semibold text-foreground">{student.averageScore}%</span></span>
-              </div>
+              <p className="text-muted-foreground text-sm mt-0.5">{schoolInfo.className} · {schoolInfo.term}</p>
+              <div className="mt-3"><RiskBadge risk={student.riskLevel} /></div>
+              <p className="text-sm text-foreground/80 mt-3 max-w-xl">{statusMessage[student.riskLevel]}</p>
             </div>
-            <Button variant="outline" onClick={() => navigate("/teacher/interventions")} className="gap-2 self-start">
+            <Button onClick={() => navigate("/teacher/interventions")} className="gap-2 self-start">
               <MessageSquare className="w-4 h-4" /> Log Intervention
             </Button>
+          </div>
+        </div>
+
+        {/* Three simple facts */}
+        <div className="grid sm:grid-cols-3 gap-4">
+          <div className="bg-card border rounded-xl p-5">
+            <p className="text-xs text-muted-foreground">Average this term</p>
+            <p className={`text-3xl font-bold mt-1 ${scoreColor(student.averageScore)}`}>{student.averageScore}%</p>
+            <p className="text-xs text-muted-foreground mt-1">Pass mark is 50%</p>
+          </div>
+          <div className="bg-card border rounded-xl p-5">
+            <p className="text-xs text-muted-foreground">Direction</p>
+            <div className="mt-2"><TrendIndicator trend={student.trend} /></div>
+            <p className="text-xs text-muted-foreground mt-2">{trendMessage[student.trend]}</p>
+          </div>
+          <div className="bg-card border rounded-xl p-5">
+            <p className="text-xs text-muted-foreground">Topics needing help</p>
+            <p className={`text-3xl font-bold mt-1 ${needsHelp.length ? "text-pulse-red" : "text-pulse-green"}`}>{needsHelp.length}</p>
+            <p className="text-xs text-muted-foreground mt-1">Scoring below 50%</p>
           </div>
         </div>
 
         {/* AI Insight */}
         <div className="bg-primary/5 border border-primary/15 rounded-xl p-5">
           <h3 className="font-semibold text-foreground mb-2 flex items-center gap-2">
-            <Lightbulb className="w-4 h-4 text-primary" />
-            Quick Summary
+            <Lightbulb className="w-4 h-4 text-primary" /> In Simple Terms
           </h3>
           <p className="text-sm text-foreground/80 leading-relaxed">{getAISummary(student)}</p>
         </div>
 
-        {/* Charts */}
         <div className="grid lg:grid-cols-2 gap-6">
+          {/* Trend */}
           <div className="bg-card border rounded-xl p-5">
             <h3 className="font-semibold text-foreground mb-1 flex items-center gap-2">
-              <BookOpen className="w-4 h-4 text-primary" /> Score Trend
+              <BookOpen className="w-4 h-4 text-primary" /> Scores Over Time
             </h3>
-            <p className="text-xs text-muted-foreground mb-4">How {firstName}'s scores have moved across assessments</p>
+            <p className="text-xs text-muted-foreground mb-4">Each dot is one test. Below the dashed line means below pass mark.</p>
             <div className="h-56">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={trendData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
                   <XAxis dataKey="name" tick={{ fontSize: 11 }} />
-                  <YAxis domain={[0, 100]} tick={{ fontSize: 11 }} />
+                  <YAxis domain={[0, 100]} ticks={[0, 50, 100]} tick={{ fontSize: 11 }} />
+                  <ReferenceLine y={50} stroke="hsl(var(--muted-foreground))" strokeDasharray="4 4" />
                   <Tooltip
                     labelFormatter={(_, payload) => payload?.[0]?.payload?.fullName || ""}
                     formatter={(v: number) => [`${v}%`, "Score"]}
                   />
-                  <Line type="monotone" dataKey="score" stroke="hsl(213, 80%, 50%)" strokeWidth={2.5} dot={{ r: 4 }} />
+                  <Line type="monotone" dataKey="score" stroke="hsl(var(--primary))" strokeWidth={3} dot={{ r: 5 }} />
                 </LineChart>
               </ResponsiveContainer>
             </div>
           </div>
 
+          {/* Topics as simple list */}
           <div className="bg-card border rounded-xl p-5">
-            <h3 className="font-semibold text-foreground mb-1">Topic Mastery</h3>
-            <p className="text-xs text-muted-foreground mb-4">Performance by topic — weakest topics appear first</p>
-            <div className="h-56">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={weakTopics} layout="vertical">
-                  <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                  <XAxis type="number" domain={[0, 100]} tick={{ fontSize: 11 }} />
-                  <YAxis dataKey="topic" type="category" width={130} tick={{ fontSize: 11 }} />
-                  <Tooltip formatter={(value: number) => `${value}%`} />
-                  <Bar dataKey="avgScore" radius={[0, 6, 6, 0]} barSize={18}>
-                    {weakTopics.map((t, i) => (
-                      <Cell key={i} fill={t.avgScore < 50 ? "hsl(0, 72%, 51%)" : t.avgScore < 65 ? "hsl(45, 90%, 50%)" : "hsl(142, 60%, 45%)"} />
-                    ))}
-                  </Bar>
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
+            <h3 className="font-semibold text-foreground mb-1">Topics</h3>
+            <p className="text-xs text-muted-foreground mb-4">Weakest first</p>
+            <ul className="space-y-3">
+              {weakTopics.map(t => (
+                <li key={t.topic}>
+                  <div className="flex justify-between text-sm mb-1">
+                    <span className="text-foreground">{t.topic}</span>
+                    <span className={`font-semibold ${scoreColor(t.avgScore)}`}>{t.avgScore}% · {scoreLabel(t.avgScore)}</span>
+                  </div>
+                  <div className="h-2 rounded-full bg-muted overflow-hidden">
+                    <div className={`h-full rounded-full ${scoreBg(t.avgScore)}`} style={{ width: `${t.avgScore}%` }} />
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
@@ -126,38 +153,23 @@ export default function StudentDetail() {
         <div className="bg-card border rounded-xl">
           <div className="p-5 border-b">
             <h3 className="font-semibold text-foreground flex items-center gap-2">
-              <ClipboardList className="w-4 h-4 text-primary" /> Assessment Results
+              <ClipboardList className="w-4 h-4 text-primary" /> Test Results This Term
             </h3>
-            <p className="text-xs text-muted-foreground mt-0.5">All Continuous Assessment scores recorded this term</p>
           </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="bg-muted/40">
-                  <th className="text-left p-3 font-medium text-muted-foreground">Assessment</th>
-                  <th className="text-left p-3 font-medium text-muted-foreground">Subject</th>
-                  <th className="text-left p-3 font-medium text-muted-foreground">Topic</th>
-                  <th className="text-center p-3 font-medium text-muted-foreground">Score</th>
-                  <th className="text-center p-3 font-medium text-muted-foreground">%</th>
-                </tr>
-              </thead>
-              <tbody>
-                {recentScores.map((r, i) => (
-                  <tr key={i} className="border-t">
-                    <td className="p-3 font-medium text-foreground">{r.assessment}</td>
-                    <td className="p-3 text-muted-foreground">{r.subject}</td>
-                    <td className="p-3 text-muted-foreground">{r.topic}</td>
-                    <td className="p-3 text-center text-foreground">{r.score}/{r.maxScore}</td>
-                    <td className="p-3 text-center">
-                      <span className={`font-semibold ${r.percentage < 50 ? "text-pulse-red" : r.percentage < 65 ? "text-pulse-yellow" : "text-pulse-green"}`}>
-                        {r.percentage}%
-                      </span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <ul className="divide-y">
+            {recentScores.map((r, i) => (
+              <li key={i} className="flex items-center justify-between gap-3 p-4">
+                <div className="min-w-0">
+                  <p className="text-sm font-medium text-foreground truncate">{r.topic}</p>
+                  <p className="text-xs text-muted-foreground">{r.subject} · {r.assessment}</p>
+                </div>
+                <div className="text-right shrink-0">
+                  <p className={`text-sm font-bold ${scoreColor(r.percentage)}`}>{r.percentage}%</p>
+                  <p className="text-xs text-muted-foreground">{scoreLabel(r.percentage)}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* Next Steps */}
