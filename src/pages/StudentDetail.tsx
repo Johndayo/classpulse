@@ -53,6 +53,7 @@ export default function StudentDetail() {
   const trendData = getStudentTrendData(student.id);
   const weakTopics = getWeakTopics(student.id);
   const recentScores = getStudentRecentScores(student.id);
+  const needsHelp = weakTopics.filter(t => t.avgScore < 50);
   const studentInterventions = interventions.filter(i => i.studentId === student.id);
 
   return (
