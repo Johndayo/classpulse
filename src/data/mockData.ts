@@ -1,3 +1,4 @@
+import { computePulse } from "@/lib/pulse";
 export type RiskLevel = "On Track" | "Monitor" | "At Risk" | "Critical Support Needed";
 
 export interface Student {
@@ -104,7 +105,7 @@ export function getLatestTermChange(comparisons: TermComparison[]): number | nul
 //   Emmanuel Ita    — At Risk, declining across subjects
 //   Favour James    — Monitor, holding steady
 
-export const students: Student[] = [
+const studentRecords: Student[] = [
   // ── DECLINING STAR ──
   { id: "s1", name: "Joshua Ekanem", gender: "M", admissionNo: "BFC/2024/001",
     pulseScore: 38, riskLevel: "At Risk", averageScore: 44, trend: "declining",
@@ -723,3 +724,21 @@ export function getParentNotifications(studentId: string): ParentNotification[] 
     },
   ];
 }
+
+// ─────────────────────────────────────────────────────
+// Pulse Score, risk level, trend and average are calculated from the
+// recorded scores above — never typed in by hand.
+// ─────────────────────────────────────────────────────
+export const students: Student[] = studentRecords.map(s => {
+  const points = scores
+    .filter(sc => sc.studentId === s.id)
+    .map(sc => {
+      const a = assessments.find(x => x.id === sc.assessmentId)!;
+      return { date: a.date, percentage: Math.round((sc.score / a.maxScore) * 100), topic: a.topic };
+    });
+  const firstIntervention = interventions
+    .filter(i => i.studentId === s.id)
+    .map(i => i.date)
+    .sort()[0];
+  return { ...s, ...computePulse(points, firstIntervention) };
+});
