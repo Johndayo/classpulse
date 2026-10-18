@@ -1,2 +1,5 @@
-- [ ] Add a parent-facing comparison of the child’s results across 1st, 2nd, and 3rd terms, using believable demo data.
-- [ ] Check the logo sizing and fit on teacher login, parent login, and the sidebar; adjust only if needed.
+# ClassPulse roadmap
+
+- [ ] Real teacher sign-up/sign-in with leaked-password check and safer-password guidance
+- [ ] Calculate Pulse Score, risk level, trend and average from real scores (with tests)
+- [ ] Real AI model writes student summaries and support tips (teacher + parent views)
