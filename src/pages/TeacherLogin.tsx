@@ -8,7 +8,7 @@ import logo from "@/assets/classpulse-logo.png";
 export default function TeacherLogin() {
   const navigate = useNavigate();
   const [email, setEmail] = useState("teacher@brightfuture.edu.ng");
-  const [password, setPassword] = useState("demo1234");
+  const [password, setPassword] = useState("");
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
@@ -36,9 +36,10 @@ export default function TeacherLogin() {
             </div>
             <div>
               <Label htmlFor="password">Password</Label>
-              <Input id="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
+              <Input id="password" type="password" autoComplete="off" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Not needed in demo mode" />
             </div>
             <Button type="submit" className="w-full">Sign In</Button>
+            <p className="text-xs text-muted-foreground text-center">Demo mode: leave the password empty and tap Sign In.</p>
           </form>
 
           <div className="mt-6 text-center">
