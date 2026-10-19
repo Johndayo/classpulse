@@ -21,10 +21,10 @@ export const PASS_MARK = 50;
 
 // Weights for the five Pulse Score ingredients (sum to 1).
 export const WEIGHTS = {
-  recent: 0.4, // last 3 assessments
+  recent: 0.5, // last 3 assessments
   trend: 0.2, // direction of travel
   topicSpread: 0.2, // share of topics at or above pass mark
-  consistency: 0.2, // how steady the scores are
+  consistency: 0.1, // how steady the scores are
 } as const;
 
 const clamp = (n: number, lo = 0, hi = 100) => Math.min(hi, Math.max(lo, n));
