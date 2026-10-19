@@ -13,6 +13,7 @@ import StudentDetail from "./pages/StudentDetail";
 import InterventionLog from "./pages/InterventionLog";
 import ParentDashboard from "./pages/ParentDashboard";
 import NotFound from "./pages/NotFound";
+import AttendanceRegister from "./pages/AttendanceRegister";
 
 const queryClient = new QueryClient();
 
@@ -31,6 +32,7 @@ const App = () => (
           <Route path="/teacher/analytics" element={<Analytics />} />
           <Route path="/teacher/student/:id" element={<StudentDetail />} />
           <Route path="/teacher/interventions" element={<InterventionLog />} />
+          <Route path="/teacher/attendance" element={<AttendanceRegister />} />
           <Route path="/parent/dashboard" element={<ParentDashboard />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

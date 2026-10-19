@@ -26,6 +26,7 @@ import {
   GraduationCap,
   PanelLeftClose,
   LogOut,
+  CalendarCheck,
 } from "lucide-react";
 import logo from "@/assets/classpulse-logo.png";
 import { schoolInfo } from "@/data/mockData";
@@ -36,6 +37,7 @@ const teacherNav = [
   { title: "New Assessment", url: "/teacher/add-assessment", icon: ClipboardPlus },
   { title: "Analytics", url: "/teacher/analytics", icon: BarChart3 },
   { title: "Interventions", url: "/teacher/interventions", icon: FileText },
+  { title: "Attendance", url: "/teacher/attendance", icon: CalendarCheck },
 ];
 
 const parentNav = [
