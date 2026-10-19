@@ -16,6 +16,7 @@ import {
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, ReferenceLine } from "recharts";
 import { ArrowLeft, MessageSquare, Lightbulb, BookOpen, ClipboardList, CheckCircle2, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useAttendanceDays, summarizeAttendance } from "@/data/attendance";
 
 const statusMessage = {
   "On Track": "Doing well. Keep encouraging steady effort.",
@@ -33,6 +34,7 @@ const scoreColor = (p: number) => (p < 50 ? "text-pulse-red" : p < 65 ? "text-pu
 const scoreBg = (p: number) => (p < 50 ? "bg-pulse-red" : p < 65 ? "bg-pulse-yellow" : "bg-pulse-green");
 
 export default function StudentDetail() {
+  const attendanceDays = useAttendanceDays();
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const student = students.find(s => s.id === id);
@@ -171,6 +173,38 @@ export default function StudentDetail() {
             ))}
           </ul>
         </div>
+
+        {/* Attendance */}
+        {(() => {
+          const att = summarizeAttendance(attendanceDays, student.id);
+          const color = att.rate < 80 ? "text-pulse-red" : att.rate < 90 ? "text-pulse-yellow" : "text-pulse-green";
+          return (
+            <div className="bg-card border rounded-xl p-5">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <h3 className="font-semibold text-foreground">Attendance</h3>
+                  <p className="text-xs text-muted-foreground mt-0.5">From class registers this term · {att.total} school days</p>
+                </div>
+                <Button variant="outline" size="sm" onClick={() => navigate("/teacher/attendance")}>Add register</Button>
+              </div>
+              <div className="flex flex-wrap items-end gap-6 mt-4">
+                <div><p className={`text-3xl font-bold ${color}`}>{att.rate}%</p><p className="text-xs text-muted-foreground">present</p></div>
+                <div><p className="text-xl font-semibold text-foreground">{att.absences}</p><p className="text-xs text-muted-foreground">days absent</p></div>
+                <div><p className="text-xl font-semibold text-foreground">{att.lates}</p><p className="text-xs text-muted-foreground">days late</p></div>
+                <div className="flex gap-1" aria-label="Last 10 school days">
+                  {att.recent.map(r => (
+                    <span key={r.date} title={`${r.date}: ${r.status}`} className={`w-3 h-6 rounded-sm ${r.status === "absent" ? "bg-pulse-red" : r.status === "late" ? "bg-pulse-yellow" : "bg-pulse-green"}`} />
+                  ))}
+                </div>
+              </div>
+              {att.rate < 90 && student.riskLevel !== "On Track" && (
+                <p className="text-sm text-foreground/80 mt-4 bg-pulse-red/5 rounded px-3 py-2">
+                  Missed lessons may be part of why {firstName}'s Pulse Score is {student.pulseScore}. Consider raising attendance with the parent.
+                </p>
+              )}
+            </div>
+          );
+        })()}
 
         {/* Next Steps */}
         <div className="bg-card border rounded-xl p-5">
