@@ -1,4 +1,5 @@
 import { ReactNode } from "react";
+import { supabase } from "@/integrations/supabase/client";
 import {
   Sidebar,
   SidebarContent,
@@ -134,7 +135,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
                 </div>
               </div>
               <button
-                onClick={() => navigate("/")}
+                onClick={async () => { await supabase.auth.signOut(); navigate("/"); }}
                 className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
                 title="Sign out"
               >
