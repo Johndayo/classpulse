@@ -8,8 +8,6 @@ import {
   students,
   getStudentTrendData,
   getWeakTopics,
-  getAISummary,
-  getSupportTips,
   getParentNotifications,
   getStudentTermComparison,
   getLatestTermChange,
@@ -19,6 +17,7 @@ import {
   LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid, ResponsiveContainer,
   BarChart, Bar, Cell,
 } from "recharts";
+import { useStudentInsight } from "@/hooks/useStudentInsight";
 import { Heart, BookOpen, Lightbulb, CalendarRange } from "lucide-react";
 
 export default function ParentDashboard() {
@@ -33,6 +32,7 @@ export default function ParentDashboard() {
     periodLabel: `${term.term.replace(" Term", "")} · ${term.session.replace(/^20/, "").replace("/20", "/")}`,
   }));
   const firstName = selectedStudent.name.split(" ")[0];
+  const insight = useStudentInsight(selectedStudent, "parent");
 
   return (
     <AppLayout>
@@ -74,9 +74,9 @@ export default function ParentDashboard() {
         <div className="bg-primary/5 border border-primary/15 rounded-xl p-5">
           <h3 className="font-semibold text-foreground mb-2 flex items-center gap-2">
             <Lightbulb className="w-4 h-4 text-primary" />
-            In Simple Terms
+            In Simple Terms {insight.loading ? <span className="text-xs font-normal text-muted-foreground">· Writing with AI…</span> : insight.isAI ? <span className="text-xs font-normal text-primary">· AI-written</span> : null}
           </h3>
-          <p className="text-sm text-foreground/80 leading-relaxed">{getAISummary(selectedStudent)}</p>
+          <p className="text-sm text-foreground/80 leading-relaxed">{insight.summary}</p>
         </div>
 
         {/* Score trend */}
@@ -181,7 +181,7 @@ export default function ParentDashboard() {
             How You Can Support {firstName} This Week
           </h3>
           <ul className="space-y-3">
-            {getSupportTips(selectedStudent).map((tip, i) => (
+            {insight.tips.map((tip, i) => (
               <li key={i} className="flex items-start gap-3 text-sm text-foreground/80">
                 <span className="mt-1.5 w-2 h-2 rounded-full bg-primary shrink-0" />
                 {tip}

@@ -9,14 +9,13 @@ import {
   getStudentTrendData,
   getWeakTopics,
   getStudentRecentScores,
-  getAISummary,
-  getSupportTips,
   schoolInfo,
 } from "@/data/mockData";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, ReferenceLine } from "recharts";
 import { ArrowLeft, MessageSquare, Lightbulb, BookOpen, ClipboardList, CheckCircle2, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAttendanceDays, summarizeAttendance } from "@/data/attendance";
+import { useStudentInsight } from "@/hooks/useStudentInsight";
 
 const statusMessage = {
   "On Track": "Doing well. Keep encouraging steady effort.",
@@ -38,6 +37,7 @@ export default function StudentDetail() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const student = students.find(s => s.id === id);
+  const insight = useStudentInsight(student, "teacher", student ? summarizeAttendance(attendanceDays, student.id).rate : undefined);
 
   if (!student) {
     return (
@@ -103,9 +103,9 @@ export default function StudentDetail() {
         {/* AI Insight */}
         <div className="bg-primary/5 border border-primary/15 rounded-xl p-5">
           <h3 className="font-semibold text-foreground mb-2 flex items-center gap-2">
-            <Lightbulb className="w-4 h-4 text-primary" /> In Simple Terms
+            <Lightbulb className="w-4 h-4 text-primary" /> In Simple Terms {insight.loading ? <span className="text-xs font-normal text-muted-foreground">· Writing with AI…</span> : insight.isAI ? <span className="text-xs font-normal text-primary">· AI-written</span> : null}
           </h3>
-          <p className="text-sm text-foreground/80 leading-relaxed">{getAISummary(student)}</p>
+          <p className="text-sm text-foreground/80 leading-relaxed">{insight.summary}</p>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-6">
@@ -211,7 +211,7 @@ export default function StudentDetail() {
           <h3 className="font-semibold text-foreground mb-3">Recommended Next Steps</h3>
           <p className="text-xs text-muted-foreground mb-3">Based on {firstName}'s current performance and risk level</p>
           <ul className="space-y-2.5">
-            {getSupportTips(student).map((tip, i) => (
+            {insight.tips.map((tip, i) => (
               <li key={i} className="flex items-start gap-3 text-sm text-muted-foreground">
                 <span className="mt-1.5 w-2 h-2 rounded-full bg-primary shrink-0" />
                 {tip}
