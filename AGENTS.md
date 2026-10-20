@@ -1,0 +1,3 @@
+- Pulse Score, risk level, trend and average are computed in `src/lib/pulse.ts` from recorded scores; never hand-enter them in seed data (keeps scores consistent with history; covered by `src/test/pulse.test.ts`).
+- AI summaries/tips come from the `student-insight` edge function via `useStudentInsight`, with the rule-based text as fallback (keeps pages useful when AI is unavailable).
+- Attendance lives in an in-memory store (`src/data/attendance.ts`) until database tables exist; register photo extraction is simulated.
