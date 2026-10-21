@@ -19,6 +19,7 @@ import {
   BarChart, Bar,
 } from "recharts";
 import { Button } from "@/components/ui/button";
+import { ClassesSection } from "@/components/ClassesSection";
 
 export default function TeacherDashboard() {
   const navigate = useNavigate();
@@ -34,6 +35,7 @@ export default function TeacherDashboard() {
   return (
     <AppLayout>
       <div className="space-y-6">
+        <ClassesSection />
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
           <div>
