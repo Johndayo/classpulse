@@ -1,220 +1,107 @@
-# Class Pulse Monitor
+# ClassPulse
 
-Build a polished MVP web app called ClassPulse.
+**Track learning. Act early.**
 
+**Live Demo:** https://classpulse-xi.vercel.app/  
+**Repository:** https://github.com/johndayo/classpulse
 
+---
 
+## The Problem
 
-ClassPulse is a term-based academic early-warning and intervention platform for Nigerian secondary schools. It helps teachers and parents track student performance across the academic term, detect learning problems early, understand weak topics, and act before end-of-term failure.
+Nigerian secondary schools record Continuous Assessment (CA) scores all term but rarely analyze them, so teachers and parents only discover a student is failing when report cards come out—too late to fix the gap.
 
+## The Solution
 
+ClassPulse is an early-warning and intervention platform for Nigerian secondary schools. It turns routine CA scores into clear, early signals so teachers and parents can spot declining students mid-term, see the exact topics they are struggling with, and track whether support actions actually work.
 
+**The Intervention Loop:**  
+`Track → Detect → Recommend → Act → Recheck`
 
-Use the Project Knowledge as the source of truth.
+---
 
+## Key Features
 
+* **Pulse Score (0–100):** A single academic health indicator based on recent scores, trend direction, weak topics, consistency, and post-intervention recovery.
+* **Risk Classification:** Automatically groups students into four clear states: `On Track`, `Monitor`, `At Risk`, and `Critical Support Needed`.
+* **Topic-Level Tracking:** Pinpoints weak topics (e.g., specific Mathematics, English, or Biology topics) instead of hiding them inside a broad subject average.
+* **Intervention Follow-Up:** Teachers log concrete support actions with follow-up dates and record outcomes to verify if the student improved.
+* **Plain-Language Parent View:** Gives parents a simple breakdown of their child's status, score trend, weak topics, and practical home support tips.
 
+---
 
-Please generate the MVP with these priorities:
+## Demo Guide
 
+The live demo models **Bright Future College, Calabar** (2025/2026 Academic Session, 1st Term, SS2 Science — Mathematics, English, and Biology) with 12 students, 10 assessments, and 9 logged interventions.
 
+**What to look for when testing:**
+1. **Teacher Dashboard (`/teacher/dashboard`):** View class Pulse summary, flagged students, weak topics, and risk distribution.
+2. **Student Profiles (`/teacher/student/:id`):**
+   * **Joshua Ekanem:** Declining trend (63 → 58 → 55 → 44) with escalating interventions.
+   * **Peace Archibong:** Improving after a logged intervention (recovery story).
+   * **Kelvin Essien & Miriam Bassey:** Flagged as `Critical Support Needed`.
+   * **Michael:** Declining with no intervention logged yet (ready for a live demo action).
+   * **Daniel Effiong:** Consistently strong performer.
+3. **Add Assessment (`/teacher/add-assessment`):** Enter a new assessment by subject, topic, date, and term.
+4. **Parent Dashboard (`/parent/dashboard`):** Switch to Parent Access to view a child's status, weak topics, term comparison, and alerts.
 
+---
 
-1. Teacher workflow
+## Tech Stack
 
-- Teacher login screen
+* **Frontend:** React 18, TypeScript, Vite
+* **Styling & UI:** Tailwind CSS, shadcn/ui
+* **Data Visualization:** Recharts
+* **Routing:** React Router
+* **Testing:** Vitest
+* **Deployment:** Vercel
 
-- Academic session and term selector
+> **Note on Current Prototype:** This MVP runs on structured mock data (`src/data/mockData.ts`) with rule-based summaries and visual demo sign-in. Backend persistence, real-time Pulse Score calculation, and parent-scoped authentication are next on the roadmap.
 
-- Class dashboard for a sample class like SS2 Science
+---
 
-- Student list
+## AI & Development Tools Used
 
-- Add assessment flow
+In accordance with hackathon guidelines, here are the tools used to build ClassPulse and what each was used for:
 
-- Assessment fields: title, subject, topic, date, term
+* **Lovable:** Used for rapid UI scaffolding, generating initial React/Tailwind/shadcn layouts, and iterating on the teacher and parent dashboard flows.
+* **GitHub Copilot:** Used inside the code editor for TypeScript autocompletion, refactoring helper functions, writing mock data structures, and drafting Vitest unit tests.
+* **GitHub:** Used for version control, team collaboration, branch management, and continuous deployment to Vercel.
 
-- Score entry table for students
+---
 
-- Analytics dashboard after scores are saved
+## Team Members
 
-- Student detail page with Pulse Score, risk level, trend chart, weak topics, intervention history
+* **Deborah Stephen**
+* **James Ntui**
+* **Iwuchukwu Chibuikem**
+* **John Osu**
 
-- Intervention logging form
+---
 
+## Running Locally
 
+```bash
+# 1. Clone the repository
+git clone [https://github.com/johndayo/classpulse.git](https://github.com/johndayo/classpulse.git)
+cd classpulse
 
+# 2. Install dependencies
+npm install
 
-2. Parent workflow
-
-- Parent login or secure child access screen
-
-- Child dashboard showing:
-
-  - student name
-
-  - class
-
-  - current term
-
-  - Pulse Score
-
-  - risk level
-
-  - average score
-
-  - line chart for performance trend
-
-  - bar chart for weak topics
-
-  - plain-language AI summary
-
-  - support tips
-
-
-
-
-3. Core analytics
-
-- Pulse Score displayed clearly
-
-- Risk categories:
-
-  - On Track
-
-  - Monitor
-
-  - At Risk
-
-  - Critical Support Needed
-
-- Weak topic detection
-
-- Class average trend
-
-- Risk distribution chart
-
-- Term comparison chart
-
-
-
-
-4. Nigerian school structure
-
-- Must support Academic Session
-
-- Must support 1st Term, 2nd Term, 3rd Term inside a session
-
-- Show this clearly in the UI
-
-
-
-
-5. Design requirements
-
-- Clean, modern, professional dashboard UI
-
-- Blue, white, and gray palette
-
-- Minimal but polished
-
-- Strong spacing and hierarchy
-
-- Responsive on desktop and mobile
-
-- Charts should be readable and parent-friendly
-
-- Avoid clutter
-
-
-
-
-6. Demo-ready seeded data
-
-Create realistic mock data for:
-
-- Bright Future College, Calabar
-
-- 2025/2026 Academic Session
-
-- 1st Term
-
-- Class: SS2 Science
-
-- 10–15 students
-
-- Subject examples: Mathematics, English, Biology
-
-- Topic examples: Algebraic Expressions, Comprehension, Cell Structure
-
-- Include at least 2 students with declining performance
-
-- Include weak topics and one logged intervention
-
-
-
-
-7. Information architecture
-
-Create clear navigation for:
-
-- Teacher dashboard
-
-- Parent dashboard
-
-- Student detail page
-
-- Add assessment
-
-- Intervention log
-
-
-
-
-8. UX behavior
-
-- Teacher should understand class risk in seconds
-
-- Parent should understand child status in under a minute
-
-- AI summaries must be short and simple
-
-- Make the app feel like a real education product, not a generic admin panel
-
-
-
-
-Important:
-
-- Focus on MVP only
-
-- Do not add school fees, attendance, timetable, chat, transport, or LMS features
-
-- Make the first version visually strong and demo-ready
-
-- Use realistic labels and Nigerian school language
-
-- Start by generating the main screens, layout, navigation, and seeded demo data
-
-This project was built with [Lovable](https://lovable.dev).
-
-**Live app**: https://classpulse.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/ed0b5775-5ba8-4c4c-b76e-e9bc5e6f815f).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+# 3. Start the development server
 npm run dev
+
+# 4. Run unit tests
+npm test
 ```
+
+---
+
+## Roadmap (Post-Hackathon)
+
+1. **Dynamic Pulse Score Engine:** Compute Pulse Scores and risk levels dynamically from live CA entries with full unit test coverage.
+2. **Backend & Authentication:** Add persistent database storage for sessions, terms, classes, assessments, and interventions, with parent accounts scoped strictly to their own child.
+3. **Multi-Term Support:** Enable switching across 1st, 2nd, and 3rd Term and multiple academic sessions.
+4. **Parent Notifications:** Add automated alerts (WhatsApp/SMS/email) whenever a student's risk level changes.
+5. **AI-Powered Summaries:** Upgrade rule-based parent summaries and teacher recommendations to an LLM-backed engine.
