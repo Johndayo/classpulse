@@ -33,4 +33,17 @@ describe("computePulse", () => {
     expect(withIntv).toBeGreaterThan(without);
   });
   it("no scores gives 0", () => expect(computePulse([]).pulseScore).toBe(0));
+  it("flags Joshua's repeated failing and declining latest scores for critical support", () => {
+    const result = computePulse(pts([75, 65, 50, 40, 55, 40, 38, 45, 35, 30]));
+    expect(result.trend).toBe("declining");
+    expect(result.riskLevel).toBe("Critical Support Needed");
+  });
+  it("flags Michael's sustained decline below the pass mark for critical support", () => {
+    const result = computePulse(pts([55, 50, 45, 35, 45, 40, 35, 40, 35, 30]));
+    expect(result.trend).toBe("declining");
+    expect(result.riskLevel).toBe("Critical Support Needed");
+  });
+  it("does not mark a student critical based only on low recent marks when scores are improving", () => {
+    expect(computePulse(pts([30, 25, 20, 25, 30, 35, 38, 40, 42, 45])).riskLevel).not.toBe("Critical Support Needed");
+  });
 });

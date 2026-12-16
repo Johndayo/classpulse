@@ -58,6 +58,18 @@ export function riskFromPulse(pulse: number): RiskLevel {
   return "Critical Support Needed";
 }
 
+/** Escalate persistent, current low scores even when earlier high marks inflate the average. */
+export function riskFromPerformance(pulse: number, recentScores: number[], direction: Trend): RiskLevel {
+  const recent = recentScores.slice(-3);
+  const recentAverage = mean(recent);
+  const failingStreak = recent.filter(score => score < PASS_MARK).length;
+
+  if (recent.length === 3 && recentAverage < 40 && failingStreak === 3 && direction === "declining") {
+    return "Critical Support Needed";
+  }
+  return riskFromPulse(pulse);
+}
+
 export function computePulse(points: ScorePoint[], firstInterventionDate?: string): PulseResult {
   if (points.length === 0) {
     return { pulseScore: 0, riskLevel: "Monitor", trend: "stable", averageScore: 0 };
@@ -94,5 +106,6 @@ export function computePulse(points: ScorePoint[], firstInterventionDate?: strin
   }
 
   const pulseScore = Math.round(clamp(pulse));
-  return { pulseScore, riskLevel: riskFromPulse(pulseScore), trend: trendFromSlope(s), averageScore };
+  const trend = trendFromSlope(s);
+  return { pulseScore, riskLevel: riskFromPerformance(pulseScore, pcts, trend), trend, averageScore };
 }
